@@ -227,7 +227,7 @@ const ceil=new T.Mesh(new T.PlaneGeometry(W,D),new T.MeshBasicMaterial({map:ceil
  // black track rails with white spot lights along the gallery wall (both sides) and over the counter
  const spotG=new T.CylinderGeometry(.045,.045,.2,14),spotM=M('#f5f5f3');
  const track=(x0,x1,z,tilt)=>{Bi(x1-x0,.03,.03,(x0+x1)/2,H-.04,z,'#1b1c1d');for(let x=x0+.35;x<x1;x+=.75){Bi(.03,.1,.03,x,H-.1,z,'#e9e9e6');const s=new T.Mesh(spotG,spotM);s.position.set(x,H-.2,z+tilt*.05);s.rotation.x=tilt*.7;scene.add(s)}};
- const gx0=(24-36.83/2)*K,gx1=(24+36.83/2)*K;track(gx0,gx1,5.43*K-.55,-1);track(gx0,gx1,5.43*K+.55,1);track(-10.5,-5.5,-.9,0);track(-.2,4.5,-1.1,-1)}
+ const gx0=(24-36.83/2)*K,gx1=(24+36.83/2)*K;track(gx0,gx1,5.43*K-.55,-1);track(gx0,8.1,5.43*K+.55,1);track(-10.5,-5.5,-.9,0);track(-.2,4.5,-1.1,-1)}
 // walls
 const wallC='#eceae4',glassC='#bfe0e8';
 const glassM=new T.MeshBasicMaterial({map:blindT(40,4),color:'#f4f2ee'});const glassClear=new T.MeshBasicMaterial({color:new T.Color('#d3e6ee').convertSRGBToLinear()});
@@ -292,7 +292,7 @@ const cabinetG=(x,z,w,h,d,ry,doors,col='#d2ae76',opt={})=>{const g=new T.Group()
   const bk=box(dw-.006,dh-.004,.014,ic,dx,dy,BZ,g),pl=box(dw-.006,t,idp,ic,dx,y0-t/2,iz,g);bk.userData.act=pl.userData.act={k:'slot',c:id};
   for(const y of sh){const s_=box(dw-.008,t,idp-.01,ic,dx,y-t/2,iz,g);s_.userData.act={k:'slot',c:id}}
   cabProps(g,dx,dw,[y0,...sh],sy,dh/(ns+1),iz,idp,uid.length*31+idx*7+(r+1)*13);
-  const side=(i<doors/2)?1:-1,h0=dx-side*dw/2,pv=new T.Group();pv.position.set(h0,0,d/2);g.add(pv);pv.userData.act={k:'door',c:id};C.piv.push(pv);C.sd.push(side);
+  const side=doors%2===0?(i%2===0?1:-1):((i<doors/2)?1:-1),h0=dx-side*dw/2,pv=new T.Group();pv.position.set(h0,0,d/2);g.add(pv);pv.userData.act={k:'door',c:id};C.piv.push(pv);C.sd.push(side);
   const m=new T.Mesh(new T.BoxGeometry(dw-.008,dh-.008,.02),dm);m.position.set(dx-h0,dy,0);pv.add(m);
   const hx=dx+side*(dw/2-.05)-h0,hy=rows>1?dy:(h>1.5?h*.52:dy+dh*.32);box(.016,.16,.012,'#b9bec2',hx,hy,.022,pv);box(.01,.01,.02,'#b9bec2',hx,hy+.07,.014,pv);box(.01,.01,.02,'#b9bec2',hx,hy-.07,.014,pv);
   if(i%2===0&&opt.lock!==false){const k=new T.Mesh(new T.CircleGeometry(.012,12),M('#8d9296'));k.position.set(hx,hy+.13,.011);pv.add(k)}}
@@ -482,12 +482,12 @@ LIB.fixtures.forEach((f,fi)=>{
  {const ex=HW;
   const cab=(z0,z1,hh,dp,n,id,lb)=>{U(id,lb,ex-dp/2-.01,(z0+z1)/2);cabinetG(ex-dp/2-.01,(z0+z1)/2,z1-z0,hh,dp,-Math.PI/2,n,'#d2ae76')};
   // north-east corner (as in the teacher's video): the low cabinet stands against the reading-side face of the gallery wall, facing south; the bookcase starts at the corner on the east wall
-  Bi(.42,H,.15,ex-.21,H/2,5.43*K,'#efeeea');
-  U('ecab1','낮은 수납장',11.86,1.94);cabinetG(11.86,1.94,1.56,.9,.45,0,4,'#d2ae76');U0();
-  U('ebook','동쪽 책장',ex-.18,2.52);{const z0=1.72,z1=3.32,h=1.9,dp=.34,cx=ex-dp/2-.01,cz=(z0+z1)/2;Bi(dp,.04,z1-z0,cx,h,cz,'#b88a55');Bi(dp,.08,z1-z0,cx,.04,cz,'#b88a55');for(const s of[z0,cz,z1])Bi(dp,h,.025,cx,h/2,s,'#b88a55');Bi(.01,h,z1-z0,ex-.012,h/2,cz,'#e9e2d0');for(let r=0;r<6;r++){const y=.08+r*.3;Bi(dp,.02,z1-z0,cx,y,cz,'#b88a55');fillRow(ex-dp-.01,z0+.03,0,1,-1,0,cz-z0-.05,y+.01,.26,.25);fillRow(ex-dp-.01,cz+.02,0,1,-1,0,z1-cz-.05,y+.01,.26,.25)}addOb(cx,cz,dp,z1-z0)}U0();
-  cab(3.36,4.31,2.0,.58,2,'ecab2','키 큰 수납장');U0();cab(7.5,10.2,2.0,.6,6,'ecab3','키 큰 수납장(3칸)');
-  for(let k=0;k<5;k++)Bi(.12,.1,.08,ex-.3,2.05,7.8+k*.28,'#1b1c1e');Bi(.3,.28,.3,ex-.3,2.14,9.85,'#f2f2f0');Bi(.35,.1,.8,ex-.3,2.05,3.83,'#d9cfa8');U0();
-  U('tv','전자칠판',ex-.95,5.1);{const tx=ex-.95,tz=5.1;Bi(.06,.98,1.68,tx,1.45,tz,'#1c1e20');for(const s of[-1,1]){Bi(.06,1.0,.06,tx+.02,.5,tz+s*.3,'#232527');Bi(.6,.05,.08,tx+.02,.04,tz+s*.3,'#232527')}Bi(.06,.06,.66,tx+.02,.7,tz,'#232527');addOb(tx,tz,.6,1.7)}U0();
+  Bi(.42,H,.15,ex-.21,H/2,5.43*K,'#efeeea');Bi(.4,H,.45,8.45,H/2,5.43*K+.075+.225,'#eceae4');addOb(8.45,5.43*K+.3,.4,.45);
+  U('ecab1','낮은 수납장',9.98,1.94);cabinetG(9.98,1.94,1.56,.9,.45,0,4,'#d2ae76');U0();
+  U('ebook','책장',11.59,1.88);{const x0=10.8,x1=12.38,h=2.0,dp=.34,zb=5.43*K+.075,cz=zb+dp/2+.005,zf=zb+dp+.005,cx=(x0+x1)/2;Bi(x1-x0,.04,dp,cx,h,cz,'#b88a55');Bi(x1-x0,.08,dp,cx,.04,cz,'#b88a55');for(const s of[x0,cx,x1])Bi(.025,h,dp,s,h/2,cz,'#b88a55');Bi(x1-x0,h,.01,cx,h/2,zb+.007,'#e9e2d0');for(let r=0;r<6;r++){const y=.08+r*.3;Bi(x1-x0,.02,dp,cx,y,cz,'#b88a55');fillRow(x0+.03,zf,1,0,0,1,cx-x0-.05,y+.01,.26,.25);fillRow(cx+.02,zf,1,0,0,1,x1-cx-.05,y+.01,.26,.25)}addOb(cx,cz,x1-x0,dp)}U0();
+  cab(2.08,3.03,2.0,.58,2,'ecab2','키 큰 수납장');U0();cab(7.5,10.2,2.0,.6,6,'ecab3','키 큰 수납장(3칸)');
+  for(let k=0;k<5;k++)Bi(.12,.1,.08,ex-.3,2.05,7.8+k*.28,'#1b1c1e');Bi(.3,.28,.3,ex-.3,2.14,9.85,'#f2f2f0');Bi(.35,.1,.8,ex-.3,2.05,2.55,'#d9cfa8');U0();
+  U('tv','전자칠판',ex-.95,4.05);{const tx=ex-.95,tz=4.05;Bi(.06,.98,1.68,tx,1.45,tz,'#1c1e20');for(const s of[-1,1]){Bi(.06,1.0,.06,tx+.02,.5,tz+s*.3,'#232527');Bi(.6,.05,.08,tx+.02,.04,tz+s*.3,'#232527')}Bi(.06,.06,.66,tx+.02,.7,tz,'#232527');addOb(tx,tz,.6,1.7)}U0();
   U('lectern','강연대',ex-1.9,6.7);{const lx=ex-1.9,lz=6.7;texBox(.42,1.05,.5,woodM('#9a6a3e'),lx,.525,lz);const lt=new T.Mesh(new T.BoxGeometry(.5,.04,.6),M('#a87748'));lt.position.set(lx-.02,1.1,lz);lt.rotation.z=.2;scene.add(lt);addOb(lx,lz,.5,.6)}U0();}
 }
 const signCol={'300':'#3a7d44','400':'#22336b','500':'#22336b','600':'#6b6f73','700':'#2f8a5a','800':'#d23a32','900':'#2f63b5'},signEn={'300':'Social Sciences','400':'Natural Sciences','500':'Technology','600':'Arts','700':'Language','800':'Literature','900':'History'};
@@ -553,10 +553,10 @@ const ITEMS=[
  {n:'롤링페이퍼',g:'flat',x:-30.3,z:14.7,y:.762,s:[.3,.42],c:'#fff8e1',st:'paper',t:'1학년 8반 롤링페이퍼',b:'가운데에 "1년 동안 고마웠어!"\n둘레의 칸은 아직 비어 있다. 한 달을 되찾을 때마다 채워질 것 같다.'},
  {n:'과학 잡지',g:'wall',x:-30.977,z:8.333,y:.96,s:[.24,.32],ry:0,rx:-.2,c:'#2b59c3',cover:1,st:'book',t:'월간 과학 3월호',b:'특집: 시간은 정말 앞으로만 흐를까?'},
  // 모둠 구역 동쪽 벽
- {n:'화면 슬라이드',g:'wall',x:40.03,z:17.0,y:1.0,s:[1.6,.9],ry:-Math.PI/2,c:'#24467a',st:'screen',t:'감사합니다',b:'지난 수업의 마지막 슬라이드가 켜져 있다.'},
+ {n:'화면 슬라이드',g:'wall',x:40.03,z:13.5,y:1.0,s:[1.6,.9],ry:-Math.PI/2,c:'#24467a',st:'screen',t:'감사합니다',b:'지난 수업의 마지막 슬라이드가 켜져 있다.'},
  {n:'캐비닛 위 상자',g:'box',x:42.3,z:32.5,y:2.022,s:[.4,.28,.4],c:'#d4a373',st:'obj',t:'"크리스마스 장식" 상자',b:'열어 보니 비어 있다. 아직 3월이니까.'},
  {n:'모둠 바구니 이름표',g:'wall',x:42.9,z:30.2,y:2.3,s:[.24,.1],ry:-Math.PI/2,c:'#ffffff',st:'tag',t:'모둠 활동 바구니',b:'1모둠 ~ 6모둠. 바구니마다 가위와 풀.'},
- {n:'추천 도서 카드',g:'flat',x:40.67,z:6.47,y:.923,s:[.16,.22],c:'#fefae0',st:'paper',t:'사서 추천',b:'「처음 만난 교실」\n"새 학년이 두려운 사람에게"'},
+ {n:'추천 도서 카드',g:'flat',x:33.6,z:6.47,y:.923,s:[.16,.22],c:'#fefae0',st:'paper',t:'사서 추천',b:'「처음 만난 교실」\n"새 학년이 두려운 사람에게"'},
  // 창가 자리
  {n:'창가 화분',g:'pot',x:-30,z:-34.4,y:1.105,s:[.09,.14],c:'#bc6c25',st:'obj',t:'화분',b:'작은 다육이. 화분에 "1-8 물 주기 당번" 스티커.'},
  {n:'창가 낙서 쪽지',g:'flat',x:0,z:-34.2,y:1.107,s:[.1,.1],c:'#caffbf',st:'sticky',t:'',b:'창밖 운동장.\n체육대회 날 기억나?'},
