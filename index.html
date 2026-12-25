@@ -266,6 +266,18 @@ const WOODC={};const woodM=c=>WOODC[c]||(WOODC[c]=new T.MeshLambertMaterial({map
 // cabinet with separate doors, gaps, toe kick, top lip, bar handles, key locks; front faces local +z, ry turns it
 const CONT={},BINS=[];
 // cabinet: hollow body (sides, back, shelf plates) + doors on hinge pivots; every door's compartment is a container
+// 수납장 칸 안 소품: 바인더·파일 상자·종이 묶음·바구니·책. 쪽지 놓는 자리(가운데)는 비워 둠
+const cabProps=(g,dx,dw,ys,sy,gap,iz,idp,seed)=>{let q=seed*9301+49297;const rnd=()=>(q=(q*9301+49297)%233280)/233280;
+ const BC=['#2f5d8a','#b23a3a','#2e7d5b','#e0b33a','#5a4a8a','#3c3f44','#d9d4c7'];const lim=Math.min(.9*gap-.04,.34);
+ const binders=(x0,x1,y)=>{let x=x0;while(x<x1-.03){const w=.035+rnd()*.03,hh=Math.min(lim,.22+rnd()*.1);if(x+w>x1)break;box(w,hh,Math.min(idp-.04,.26),BC[(rnd()*BC.length)|0],x+w/2,y+hh/2,iz,g);box(w*.6,.03,.004,'#f4f1e8',x+w/2,y+hh*.72,iz+Math.min(idp-.04,.26)/2+.002,g);x+=w+.004}};
+ const paper=(x,y,n)=>{for(let k=0;k<n;k++)box(.21,.008,.29,k%3?'#f7f6f1':'#e9eef3',x+(rnd()-.5)*.01,y+.004+k*.009,iz+(rnd()-.5)*.01,g)};
+ const fbox=(x,y,c)=>{const hh=Math.min(lim,.2);box(.26,hh,Math.min(idp-.03,.3),c,x,y+hh/2,iz,g);box(.08,.04,.004,'#f4f1e8',x,y+hh*.6,iz+Math.min(idp-.03,.3)/2+.002,g)};
+ const basket=(x,y)=>{const hh=Math.min(lim,.14),w=.24,dd=Math.min(idp-.04,.24);box(w,.012,dd,'#7a8a99',x,y+.006,iz,g);for(const s of[-1,1]){box(.01,hh,dd,'#7a8a99',x+s*w/2,y+hh/2,iz,g);box(w,hh,.01,'#7a8a99',x,y+hh/2,iz+s*dd/2,g)}for(let k=0;k<3;k++)box(.05,.05+rnd()*.04,.05,BC[k+2],x-.07+k*.07,y+.04,iz,g)};
+ ys.forEach((y,k)=>{const L=dx-dw/2+.02,Rr=dx+dw/2-.02;
+  if(Math.abs(y-sy)<1e-6){binders(L,L+dw*.16,y);binders(Rr-dw*.12,Rr,y);return}
+  const kind=(rnd()*4)|0;
+  if(kind===0)binders(L,Rr,y);else if(kind===1){if(dw>.5){fbox(L+.15,y,'#c9b48c');fbox(Rr-.15,y,'#9fb4c7')}else fbox(dx,y,'#c9b48c')}
+  else if(kind===2){paper(L+.12,y,6);if(dw>.45)basket(Rr-.13,y)}else{binders(L,dx,y);paper(Rr-.12,y,4)}})};
 const cabinetG=(x,z,w,h,d,ry,doors,col='#d2ae76',opt={})=>{const g=new T.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
  const t=.018,ic=opt.inner||'#b9976a',uid=CUR?CUR.id:'cab',ul=CUR?CUR.label:'수납장';
  box(w-.06,.08,d-.08,'#5e5246',0,.04,-.04,g);box(w+.02,.022,d+.01,opt.top||col,0,h+.011,0,g);
@@ -273,9 +285,14 @@ const cabinetG=(x,z,w,h,d,ry,doors,col='#d2ae76',opt={})=>{const g=new T.Group()
  const dm=woodM(col),dw=(w-.02)/doors,rows=opt.rows||1,dh=(h-.12)/rows;
  for(let i=1;i<doors;i++)box(.012,h-.12,d-.05,ic,-w/2+.01+i*dw,.1+(h-.12)/2,-.01,g);
  for(let r=0;r<rows;r++)for(let i=0;i<doors;i++){const dx=-w/2+.01+(i+.5)*dw,dy=.1+(r+.5)*dh,y0=.1+r*dh,idx=r*doors+i;let id=uid+':'+idx;while(CONT[id])id+="'";
-  const C={id,label:ul+' '+(idx+1)+'번 칸',g,slot:[dx,y0,-.03],sw:dw*.6,piv:[],sd:[],a:0,open:false,items:[]};CONT[id]=C;
-  const bk=box(dw-.006,dh-.004,.012,ic,dx,dy,-d/2+.012,g),pl=box(dw-.006,t,d-.05,ic,dx,y0-t/2,-.01,g);bk.userData.act=pl.userData.act={k:'slot',c:id};
-  const side=(i%2===0)?1:-1,h0=dx-side*dw/2,pv=new T.Group();pv.position.set(h0,0,d/2);g.add(pv);pv.userData.act={k:'door',c:id};C.piv.push(pv);C.sd.push(side);
+  const BZ=-d/2+.11,iz=(BZ+d/2-.03)/2,idp=d/2-.03-BZ;
+  const ns=dh>.62?Math.max(1,Math.round(dh/.36)-1):0,sh=[];for(let k=1;k<=ns;k++)sh.push(y0+dh*k/(ns+1));
+  let sy=y0;if(sh.length){sy=[y0,...sh].reduce((a,b)=>Math.abs(b-.95)<Math.abs(a-.95)?b:a)}
+  const C={id,label:ul+' '+(idx+1)+'번 칸',g,slot:[dx,sy+.004,iz+.02],sw:dw*.5,piv:[],sd:[],a:0,open:false,items:[]};CONT[id]=C;
+  const bk=box(dw-.006,dh-.004,.014,ic,dx,dy,BZ,g),pl=box(dw-.006,t,idp,ic,dx,y0-t/2,iz,g);bk.userData.act=pl.userData.act={k:'slot',c:id};
+  for(const y of sh){const s_=box(dw-.008,t,idp-.01,ic,dx,y-t/2,iz,g);s_.userData.act={k:'slot',c:id}}
+  cabProps(g,dx,dw,[y0,...sh],sy,dh/(ns+1),iz,idp,uid.length*31+idx*7+(r+1)*13);
+  const side=(i<doors/2)?1:-1,h0=dx-side*dw/2,pv=new T.Group();pv.position.set(h0,0,d/2);g.add(pv);pv.userData.act={k:'door',c:id};C.piv.push(pv);C.sd.push(side);
   const m=new T.Mesh(new T.BoxGeometry(dw-.008,dh-.008,.02),dm);m.position.set(dx-h0,dy,0);pv.add(m);
   const hx=dx+side*(dw/2-.05)-h0,hy=rows>1?dy:(h>1.5?h*.52:dy+dh*.32);box(.016,.16,.012,'#b9bec2',hx,hy,.022,pv);box(.01,.01,.02,'#b9bec2',hx,hy+.07,.014,pv);box(.01,.01,.02,'#b9bec2',hx,hy-.07,.014,pv);
   if(i%2===0&&opt.lock!==false){const k=new T.Mesh(new T.CircleGeometry(.012,12),M('#8d9296'));k.position.set(hx,hy+.13,.011);pv.add(k)}}
@@ -535,7 +552,7 @@ const ITEMS=[
  // 모둠 구역 동쪽 벽
  {n:'화면 슬라이드',g:'wall',x:38.533,z:22.5,y:1.0,s:[1.6,.9],ry:-Math.PI/2,c:'#24467a',st:'screen',t:'감사합니다',b:'지난 수업의 마지막 슬라이드가 켜져 있다.'},
  {n:'캐비닛 위 상자',g:'box',x:42.3,z:32.5,y:2.022,s:[.4,.28,.4],c:'#d4a373',st:'obj',t:'"크리스마스 장식" 상자',b:'열어 보니 비어 있다. 아직 3월이니까.'},
- {n:'모둠 바구니 이름표',g:'wall',x:41.25,z:30.2,y:1.3,s:[.24,.1],ry:-Math.PI/2,c:'#ffffff',st:'tag',t:'모둠 활동 바구니',b:'1모둠 ~ 6모둠. 바구니마다 가위와 풀.'},
+ {n:'모둠 바구니 이름표',g:'wall',x:42.9,z:30.2,y:2.3,s:[.24,.1],ry:-Math.PI/2,c:'#ffffff',st:'tag',t:'모둠 활동 바구니',b:'1모둠 ~ 6모둠. 바구니마다 가위와 풀.'},
  {n:'추천 도서 카드',g:'flat',x:42.3,z:8.5,y:.923,s:[.16,.22],c:'#fefae0',st:'paper',t:'사서 추천',b:'「처음 만난 교실」\n"새 학년이 두려운 사람에게"'},
  // 창가 자리
  {n:'창가 화분',g:'pot',x:-30,z:-34.4,y:1.105,s:[.09,.14],c:'#bc6c25',st:'obj',t:'화분',b:'작은 다육이. 화분에 "1-8 물 주기 당번" 스티커.'},
@@ -649,7 +666,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
  for(const f of TICKS)f(dt);
  renderer.render(scene,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-window.MP_CTX={T,scene,P,cam,M,TICKS};
+window.MP_CTX={T,scene,P,cam,M,TICKS,collide};
 // ---- interactive things: doors open, elements can be picked up, carried and thrown, recycling puzzle ----
 {U0();
  const ELEMS_BASE=[
@@ -704,7 +721,7 @@ window.MP_CTX={T,scene,P,cam,M,TICKS};
  if(!cam.parent)scene.add(cam);
  const pickUp=r=>{if(hand){toast('손에 든 것을 먼저 내려놓아요');return}takeOut(r);r.where={t:'hand'};hand=r;cam.add(r.obj);r.obj.visible=true;r.obj.position.set(.17,-.2,-.42);r.obj.rotation.set(.35,.5,0);
   toast((r.e.title||TYPES[r.e.type]||'물건')+'을(를) 들었어요 · 넣을 곳을 누르면 던져요')};
- const FL=[];TICKS.push(dt=>{if(hand&&hand.obj.parent===cam){const ty=Math.tan(cam.fov*Math.PI/360),tx=ty*cam.aspect;hand.obj.position.set(.55*tx*.55,-.55*ty*.55,-.55)}for(const C of Object.values(CONT)){const tg=C.open?1:0;if(C.a!==tg){C.a+=Math.sign(tg-C.a)*Math.min(Math.abs(tg-C.a),dt*2.6);const k=C.a<.5?2*C.a*C.a:1-Math.pow(-2*C.a+2,2)/2;C.piv.forEach((p,i)=>p.rotation.y=-C.sd[i]*1.75*k)}}
+ const FL=[];TICKS.push(dt=>{if(hand&&hand.obj.parent===cam){const ty=Math.tan(cam.fov*Math.PI/360),tx=ty*cam.aspect;hand.obj.position.set(.55*tx*.55,-.55*ty*.55,-.55)}for(const C of Object.values(CONT)){const tg=C.open?1:0;if(C.a!==tg){C.a+=Math.sign(tg-C.a)*Math.min(Math.abs(tg-C.a),dt*2.6);const k=C.a<.5?2*C.a*C.a:1-Math.pow(-2*C.a+2,2)/2;C.piv.forEach((p,i)=>p.rotation.y=-C.sd[i]*1.52*k)}}
   for(let i=FL.length-1;i>=0;i--){const f=FL[i];const u=Math.min(1,(performance.now()-f.t0)/1000/f.d);f.o.position.lerpVectors(f.a,f.b,u);f.o.position.y+=Math.sin(u*Math.PI)*f.h;f.o.rotation.x+=dt*9;f.o.rotation.z+=dt*5;if(u>=1){FL.splice(i,1);f.done()}}});
  const throwTo=(p,done)=>{const r=hand;hand=null;busy=true;const a=r.obj.getWorldPosition(new T.Vector3());scene.add(r.obj);r.obj.position.copy(a);const d=Math.min(.75,.3+a.distanceTo(p)*.12);FL.push({o:r.obj,a,b:p.clone(),h:.12+a.distanceTo(p)*.08,t0:performance.now(),d,done:()=>{busy=false;done(r)}})};
  const binNames=()=>BINS.map(b=>b.name);
