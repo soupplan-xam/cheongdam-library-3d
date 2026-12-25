@@ -672,7 +672,7 @@ window.MP_CTX={T,scene,P,cam,M,TICKS,collide};
  const ELEMS_BASE=[
   {id:'e1',type:'can',title:'',text:'',cat:'can',at:{x:-10.78,z:8.86}},
   {id:'e2',type:'pet',title:'',text:'',cat:'plastic',at:{x:9.3,z:10.61}},
-  {id:'e3',type:'paper',title:'',text:'',cat:'general',at:{x:-6.72,z:5.55}},
+  {id:'e3',type:'tissue',title:'',text:'',cat:'general',at:{x:-6.72,z:5.55}},
   {id:'n2',type:'note',title:'[복구 로그 04] 좌석 기록',text:'시험 기간, 네 사람이 각자 다른 과목을 다른 자리에서 공부했다.\n자리: 노란 소파 · 창가 바 · 방음부스 · 둥근 테이블\n\n1. 가람은 국어도 역사도 공부하지 않았다.\n2. 과학을 공부한 사람은 둥근 테이블에 앉았다.\n3. 다온은 소리 내어 읽어야 해서 방음부스를 썼다.\n4. 역사를 공부한 사람은 노란 소파에 앉았고, 그 사람은 나래가 아니다.\n5. 창가 바에 앉은 사람은 수학을 공부했다.\n6. 라온은 과학을 공부하지 않았다.\n7. 나래는 시험 전날까지 수학책을 펴지 않았다.\n\n4월 조각은 진짜 도서관, 나래가 앉았던 자리에 있다.',cat:'',in:'booth'},
   {id:'n1',type:'note',title:'가정통신문: 첫머리만 들어도 다 아는 이야기',text:'분명히 말씀드립니다. 여름방학은 7월 셋째 주에 시작합니다.\n리포트 과제는 방학 전날까지 담임선생님께 제출하세요.\n수업이 끝나면 교실 사물함을 모두 비워 주세요.\n거리에서 늦게까지 돌아다니지 말고 안전에 유의합시다.\n함께 쓰는 도서관 책은 방학 전에 꼭 반납해 주세요.\n으뜸가는 습관은 매일 한 쪽이라도 책을 읽는 것입니다.\n로비의 분실물은 방학 전까지 찾아가세요.',cat:'',in:'ecab1:0'},
   {id:'n3',type:'note',title:'[복구 로그 10] 축제 사진 설명',text:'설명이 일부만 남았다.\n"열람석의 모든 책상이 바라보는 쪽. 서서 말하는 사람이 쓰는 책상."\n초성: ㄱ ㅇ ㄷ\n\n10월 조각은 진짜 도서관 그 자리에 있다.',cat:'',in:'ecab2:0'}];
@@ -680,7 +680,7 @@ window.MP_CTX={T,scene,P,cam,M,TICKS,collide};
  let ELEMS=ELEMS_BASE.map(e=>JSON.parse(JSON.stringify(e))),PUZZLE=Object.assign({},PUZZLE_BASE);
  try{const sv=JSON.parse(localStorage.getItem('lib3d_elems_v1')||'null');if(sv&&Array.isArray(sv.elems)){ELEMS=sv.elems;PUZZLE=Object.assign({},PUZZLE_BASE,sv.puzzle||{})}}catch(_){}
  const CATS={general:0,plastic:1,can:2},CATN={'':'분리수거 아님',general:'일반쓰레기',plastic:'플라스틱',can:'캔 · 병'};
- const TYPES={note:'쪽지',can:'음료 캔',pet:'페트병',paper:'구겨진 종이',cup:'종이컵',book:'책',key:'열쇠',box:'작은 상자'};
+ const TYPES={note:'쪽지',can:'음료 캔',pet:'페트병',paper:'구겨진 종이',tissue:'기름 묻은 휴지',cup:'종이컵',book:'책',key:'열쇠',box:'작은 상자'};
  const X0=window.LIBX={ELEMS,PUZZLE,CONT,BINS,CATN,TYPES,ELEMS_BASE,PUZZLE_BASE};
  // toast + pick button on the zoom card
  const ts=document.createElement('style');ts.textContent="#toast{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);background:rgba(20,33,61,.86);color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;pointer-events:none;opacity:0;transition:opacity .35s;z-index:7;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}#toast.on{opacity:1}#zpick{border:0;background:#F5C542;color:#14213D;font:800 16px 'Noto Sans KR',sans-serif;padding:12px 26px;border-radius:24px}#zpick.hide{display:none}";document.head.appendChild(ts);
@@ -697,7 +697,7 @@ window.MP_CTX={T,scene,P,cam,M,TICKS,collide};
   if(e.type==='note'){add(new T.BoxGeometry(.1,.006,.075),e.color||'#fffdf2',0,.003,0);const f=add(new T.BoxGeometry(.1,.004,.036),e.color||'#f4efdd',0,.01,.018);f.rotation.x=-.25;hy=.03}
   else if(e.type==='can'){const s=add(new T.CylinderGeometry(.033,.033,.115,18),canTex(e.color||'#d23a32'),0,.0575,0);add(new T.CylinderGeometry(.028,.033,.008,18),'#c7ccd0',0,.119,0);add(new T.CylinderGeometry(.03,.03,.004,18),'#aeb4b8',0,.002,0)}
   else if(e.type==='pet'){add(new T.CylinderGeometry(.035,.035,.15,16),new T.MeshLambertMaterial({color:'#cfe9f6',transparent:true,opacity:.6}),0,.075,0);add(new T.CylinderGeometry(.015,.035,.035,16),new T.MeshLambertMaterial({color:'#cfe9f6',transparent:true,opacity:.6}),0,.168,0);add(new T.CylinderGeometry(.0355,.0355,.045,16),e.color||'#2f6fd0',0,.08,0);add(new T.CylinderGeometry(.016,.016,.018,12),'#1e4fa8',0,.194,0);hy=.1}
-  else if(e.type==='paper'){const g=new T.IcosahedronGeometry(.045,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const k=.75+((Math.sin(i*12.9898)*43758.5453)%1+1)%1*.45;p.setXYZ(i,p.getX(i)*k,p.getY(i)*k*.85,p.getZ(i)*k)}g.computeVertexNormals();add(g,new T.MeshPhongMaterial({color:e.color||'#f2f0ea',flatShading:true,shininess:0}),0,.038,0);hy=.04}
+  else if(e.type==='paper'||e.type==='tissue'){const tis=e.type==='tissue';const g=new T.IcosahedronGeometry(.045,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const k=.75+((Math.sin(i*12.9898)*43758.5453)%1+1)%1*.45;p.setXYZ(i,p.getX(i)*k,p.getY(i)*k*.85,p.getZ(i)*k)}g.computeVertexNormals();add(g,new T.MeshPhongMaterial({color:e.color||(tis?'#fbf8f0':'#f2f0ea'),flatShading:true,shininess:0}),0,.038,0);if(tis){for(const [sx,sy,sz,r] of [[.025,.05,.02,.018],[-.02,.03,.03,.013],[.01,.07,-.02,.012]]){add(new T.SphereGeometry(r,8,6),new T.MeshPhongMaterial({color:'#d4a640',shininess:40}),sx,sy,sz).scale.set(1,.35,1)}}hy=.04}
   else if(e.type==='cup'){add(new T.CylinderGeometry(.04,.03,.09,16,1,true),new T.MeshLambertMaterial({color:'#fbfbf8',side:T.DoubleSide}),0,.045,0);add(new T.CylinderGeometry(.0405,.037,.03,16,1,true),new T.MeshLambertMaterial({color:e.color||'#6aa84f',side:T.DoubleSide}),0,.055,0);add(new T.CircleGeometry(.03,14),'#eeeeea',0,.002,0).rotation.x=-Math.PI/2}
   else if(e.type==='book'){add(new T.BoxGeometry(.15,.03,.21),e.color||'#3b5d7a',0,.015,0);add(new T.BoxGeometry(.14,.024,.2),'#f3eee0',.006,.015,0);hy=.03}
   else if(e.type==='key'){const r=add(new T.TorusGeometry(.016,.005,8,16),'#d4a73a',-.03,.005,0);r.rotation.x=Math.PI/2;add(new T.BoxGeometry(.05,.006,.008),'#d4a73a',.008,.005,0);add(new T.BoxGeometry(.008,.006,.014),'#d4a73a',.03,.005,.008);hy=.02}
