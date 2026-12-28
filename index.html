@@ -47,6 +47,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var
 #zcard.sticky{background:linear-gradient(transparent 49.5%,rgba(0,0,0,.08) 50%,transparent 50.5%),#ffe066}
 @keyframes unfold{0%{transform:scale(.12) rotateX(82deg) rotate(-14deg);opacity:0}35%{opacity:1}65%{transform:scale(1.04) rotateX(-8deg) rotate(1deg)}100%{transform:none}}
 #zcard.poster,#zcard.obj{animation:zoomin .45s cubic-bezier(.2,.8,.2,1) both}
+#zcard.talk{background:#fff;border-radius:20px;transform:rotate(0);min-height:0;border:3px solid #2a5a8a}#zcard.talk h3{color:#2a5a8a;font-size:16px}#zcard.talk #zb{font:500 19px/1.55 'Noto Sans KR',sans-serif}
 #zcard.poster{width:min(92vw,520px);min-height:min(66vh,620px);max-height:76vh;display:flex;flex-direction:column;justify-content:center}
 #zcard.poster #zb{font-size:20px;text-align:center}
 @keyframes zoomin{0%{transform:scale(.08);opacity:0}100%{transform:none;opacity:1}}
@@ -351,7 +352,7 @@ LIB.fixtures.forEach((f,fi)=>{
   // monitors, book stand with an open book, QR search stand, pen cup
   {const mon=(mx,mz,face,tex)=>{Bi(.028,.31,.52,mx,1.06,mz,'#16181a');const s=new T.Mesh(new T.PlaneGeometry(.49,.28),tex?new T.MeshBasicMaterial({map:tex}):M('#0d0f11'));s.position.set(mx+face*.0145,1.06,mz);s.rotation.y=face*Math.PI/2;scene.add(s);Bi(.05,.2,.05,mx-face*.04,.87,mz,'#2b2d2f');Bi(.2,.012,.18,mx-face*.04,.775,mz,'#2b2d2f');Bi(.004,.012,.012,mx+face*.0145,.915,mz+.2,'#55ff88')};
    const ut=uiTex('대출 · 반납  |  청담고 도서관');mon(x-.02,z-.33,-1,ut);mon(x-.02,z+.21,-1,uiTex('이용자 조회  |  청담고'));mon(x+.08,z-1.05,1,null);
-   Bi(.15,.022,.44,x-.4,.782,z-.06,'#2a2c2e');{const kb=new T.Mesh(new T.PlaneGeometry(.13,.42),TM(CT(64,256,(g)=>{g.fillStyle='#2a2c2e';g.fillRect(0,0,64,256);g.fillStyle='#4a4d51';for(let r=0;r<5;r++)for(let c=0;c<17;c++)g.fillRect(3+r*12,4+c*14.6,10,12)})));kb.rotation.x=-Math.PI/2;kb.rotation.z=Math.PI/2;kb.position.set(x-.4,.794,z-.06);scene.add(kb)}
+   Bi(.15,.022,.44,x-.4,.782,z-.06,'#2a2c2e');{const kb=new T.Mesh(new T.PlaneGeometry(.13,.42),TM(CT(64,256,(g)=>{g.fillStyle='#2a2c2e';g.fillRect(0,0,64,256);g.fillStyle='#4a4d51';for(let r=0;r<5;r++)for(let c=0;c<17;c++)g.fillRect(3+r*12,4+c*14.6,10,12)})));kb.rotation.x=-Math.PI/2;kb.position.set(x-.4,.794,z-.06);scene.add(kb)}
    Bi(.06,.025,.1,x-.4,.782,z+.3,'#1e1f21');Bi(.2,.003,.24,x-.4,.771,z+.3,'#2f3a4a');
    chair(x-w/2-.42,z-.1,Math.PI/2+.15,'#1f2124','#2a2d31','#2b2e31');chair(x-w/2-.5,z+1.05,Math.PI/2-.3,'#1f2124','#2a2d31','#2b2e31')}
   {const bs=new T.Group();bs.position.set(fx-.05,1.15,z+d*.42);bs.rotation.set(0,Math.PI/2,0);scene.add(bs);const pg=new T.Mesh(new T.BoxGeometry(.36,.24,.015),M('#fbfaf5'));pg.rotation.x=-.35;pg.position.y=.12;bs.add(pg);Bi(.18,.01,.12,fx-.05,1.145,z+d*.42,'#e9e9e6')}
@@ -512,10 +513,10 @@ function buildMarkers(){}
 // x,z plan units · y meters(base) · s size in meters · st close-up style: sticky|paper|book|poster|screen|tag|obj
 const ITEMS=[
  // 대출대
- {n:'사서 선생님의 3월 일지',g:'flat',x:-14.933,z:2.4,y:.772,s:[.24,.31],c:'#3b5d7a',st:'book',t:'사서 선생님의 3월 일지',b:'3월 4일. 1학년들이 처음 도서관에 왔다. 한 아이는 영화 책을 찾다가 영어 책 쪽으로 갔고, 다른 아이는 소설을 들고 대출대에서 더 가까운 문학 서가로 갔다.\n3월 9일. 마지막 아이는 조선의 왕 이야기를 빌려 갔다.\n\n(책 분야의 순서를 서가 순서로 바꿔 보면…?)'},
+ {n:'사서 선생님의 3월 일지',g:'flat',x:-14.933,z:2.4,y:.772,s:[.24,.31],c:'#3b5d7a',st:'book',t:'사서 선생님의 3월 일지',b:'3월 4일. 신입생 도서관 오리엔테이션. 대출증 발급 212장.\n3월 5일. 신착 도서 라벨 작업.\n3월 6일. 도서부 첫 회의.\n\n그 뒤로는 비어 있다.'},
  {n:'대출 반납 모니터',g:'wall',x:-14.0,z:-3.66,y:.92,s:[.49,.28],ry:Math.PI/2,c:'#1d3557',st:'screen',t:'대출 · 반납 시스템',b:'오늘 날짜: 3월 3일\n오늘 대출: 0권\n오늘 반납: 0권\n\n※ 날짜가 바뀌지 않습니다. 관리자에게 문의하세요.'},
  {n:'대출대 아래 쪽지',g:'wall',x:-11.953,z:4.4,y:.18,s:[.1,.1],ry:Math.PI/2,c:'#ffe066',st:'sticky',t:'',b:'반납 도서는\n반납함에\n넣어 주세요.'},
- {n:'반납 북트럭 위 카드',g:'flat',x:-11.063,z:-2.17,y:.632,s:[.2,.14],c:'#f8f4e8',st:'paper',t:'반납 카드 (9장)',b:'① 우주 정거장의 하루 — 과학\n② 고양이 탐정과 사라진 우산 — 이야기\n③ 바다를 건넌 편지 — 이야기\n④ 이상한 나라의 시계방 — 이야기\n⑤ 세계의 국기 — 사회\n⑥ 수학 퍼즐 100 — 수학\n⑦ 한국사 연표 — 역사\n⑧ 별을 세는 소년 — 이야기\n⑨ 영어 회화 첫걸음 — 언어\n\n이야기책만 골라 볼까?'},
+ {n:'반납 북트럭 위 카드',g:'flat',x:-11.063,z:-2.17,y:.632,s:[.2,.14],c:'#f8f4e8',st:'paper',t:'반납 대기 카드',b:'반납 처리 대기 9권.\n오늘 날짜 칸에는 전부 3월 3일이 찍혀 있다.'},
  {n:'도장',g:'cyl',x:-13.933,z:3.9,y:.772,s:[.04,.08],c:'#8d5a3b',st:'obj',t:'날짜 도장',b:'날짜가 "3.3"에서 움직이지 않는다. 몇 번을 돌려도 다시 3월 3일.'},
  // 사서실 벽
  {n:'사서실 안내',g:'wall',x:-30.74,z:-5.2,y:1.3,s:[.3,.42],ry:Math.PI/2,c:'#ffffff',st:'paper',t:'사서실',b:'노크 후 들어오세요.\n점심시간 · 방과 후 운영\n\n도서부 회의: 매주 목요일'},
@@ -524,7 +525,7 @@ const ITEMS=[
  {n:'분실물 상자',g:'box',x:-29.6,z:-5.4,y:0,s:[.5,.32,.38],c:'#c8a27a',st:'obj',t:'분실물 상자',b:'이름 없는 체육복, 한쪽만 남은 실내화, 이름이 지워진 명찰.\n누구 것일까.'},
  // 책마중 · 이젤 · 신착
  {n:'책마중 화면',g:'wall',x:-8.333,z:2.823,y:.89,s:[.66,.92],ry:0,c:'#2b4a63',st:'screen',t:'책마중 — 오늘의 책',b:'오늘의 추천: 「처음 만난 교실」\n\n검색어를 입력하세요 ▏\n\n최근 검색어: 입학, 친구, 시간 되돌리기'},
- {n:'시계판 위 종이',g:'wall',x:-13.543,z:-7.603,y:1.06,s:[.13,.17],ry:Math.PI/2-.35,c:'#ffffff',st:'poster',t:'곰',b:'구석에 작은 글씨: "거꾸로 보면 나가는 길이 보인다."'},
+ {n:'시계판 위 종이',g:'wall',x:-13.543,z:-7.603,y:1.06,s:[.13,.17],ry:Math.PI/2-.35,c:'#ffffff',st:'poster',t:'곰',b:'도서부 마스코트 후보 그림.\n아래에 투표 스티커 3개.'},
  {n:'신착 도서',g:'book',x:32.3,z:6.47,y:.923,s:[.16,.03,.22],c:'#e07a5f',st:'book',t:'「여름의 끝에서」',b:'신착 도서. 아직 아무도 빌리지 않았다.\n띠지: "끝나지 않는 여름 방학에 갇힌 아이들"'},
  {n:'신착 도서 목록',g:'flat',x:35.0,z:6.47,y:.923,s:[.21,.28],c:'#ffffff',st:'paper',t:'이달의 신착 도서',b:'1. 여름의 끝에서\n2. 별의 일생\n3. 시간을 파는 상점\n4. 처음 만난 교실\n\n(목록이 3월호다.)'},
  // 기둥
@@ -533,9 +534,7 @@ const ITEMS=[
  {n:'희망도서 신청 안내',g:'wall',x:27.5,z:-3.24,y:1.2,s:[.42,.6],ry:0,c:'#fff3d6',st:'poster',t:'희망도서 신청',b:'읽고 싶은 책이 있나요?\n대출대 옆 신청함에 적어 넣어 주세요.'},
  // 노란 소파
  {n:'소파 위 책',g:'book',x:12.5,z:-4.0,y:.434,s:[.15,.025,.21],c:'#457b9d',st:'book',t:'「시간을 파는 상점」',b:'누가 읽다가 엎어 두었다. 펼쳐진 쪽 밑줄:\n"지나간 시간은 되돌릴 수 없지만, 다시 볼 수는 있다."'},
- {n:'소파 아래 쪽지',g:'flat',x:16.2,z:-2.3,y:.012,s:[.11,.11],c:'#ffe066',st:'sticky',t:'',b:'0415\n\n4월의 숫자다.\n잃어버리지 마.'},
  // 액자 복도
- {n:'액자 옆 쪽지',g:'wall',x:30.2,z:5.15,y:1.05,s:[.1,.1],ry:Math.PI,c:'#ffe066',st:'sticky',t:'',b:'7777 666 333 2\n\n(휴대폰 자판으로 눌러 봐)'},
  {n:'액자 이름표',g:'wall',x:15.2,z:5.15,y:1.18,s:[.16,.08],ry:Math.PI,c:'#ffffff',st:'tag',t:'봄의 운동장',b:'사진부 작품.\n찍은 날짜: 3월 3일'},
  {n:'도서부 모집 게시물',g:'wall',x:22.5,z:5.71,y:1.26,s:[.42,.58],ry:0,c:'#fde2e4',st:'poster',t:'도서부 모집',b:'책을 좋아한다면 누구나!\n신청: 사서실\n\n(마감일 칸이 비어 있다.)'},
  {n:'독후감 수상작',g:'wall',x:26.5,z:5.71,y:1.26,s:[.42,.58],ry:0,c:'#ffffff',st:'poster',t:'독후감 대회 수상작',b:'대상: 「별을 세는 소년」을 읽고\n"나는 1년 동안 무엇을 셌을까…"'},
@@ -570,7 +569,7 @@ const ITEMS=[
  {n:'600 서가 끝 포스터',g:'wall',x:-11,z:-8.92,y:1.3,s:[.3,.42],ry:0,c:'#f1faee',st:'poster',t:'예술 주간',b:'음악 · 미술 · 영화 책 특별 전시\n장소: 신착 전시대'},
  // 서쪽 벽 · 테라스 · 입구
  {n:'이용 시간 안내',g:'wall',x:-42.9,z:20,y:1.35,s:[.42,.6],ry:Math.PI/2,c:'#ffffff',st:'poster',t:'도서관 이용 시간',b:'점심 12:30 ~ 13:20\n방과 후 ~ 17:00\n\n방학 중: 별도 안내'},
- {n:'테라스 문 쪽지',g:'wall',x:2.3,z:35.3,y:1.1,s:[.12,.12],ry:Math.PI,c:'#ffe066',st:'sticky',t:'',b:'"문"을 읽어 냈구나.\n여기가 맞아.\n진짜 테라스 유리문 손잡이 옆을 봐.'},
+ {n:'테라스 문 쪽지',g:'wall',x:2.3,z:35.3,y:1.1,s:[.12,.12],ry:Math.PI,c:'#ffe066',st:'sticky',t:'',b:'테라스 문은\n꼭 닫아 주세요.\n- 도서부'},
  {n:'반납함',g:'box',x:41,z:4.6,y:0,s:[.45,.8,.4],c:'#5e6472',st:'obj',t:'반납함',b:'투입구 위에 붙은 글씨: "한 번 넣은 책은 되돌릴 수 없어요."\n…정말일까?'}
 ];
 function itemTex(it,w,h){const c=document.createElement('canvas'),R=256;c.width=R;c.height=Math.max(32,Math.round(R*h/w));const x=c.getContext('2d');x.fillStyle=it.c;x.fillRect(0,0,c.width,c.height);
@@ -674,7 +673,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
  for(const f of TICKS)f(dt);
  renderer.render(scene,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-window.MP_CTX={T,scene,P,cam,M,TICKS,collide};
+window.MP_CTX={T,scene,P,cam,M,TICKS,collide,obstacles};
 // ---- interactive things: doors open, elements can be picked up, carried and thrown, recycling puzzle ----
 {U0();
  const ELEMS_BASE=[
@@ -685,12 +684,29 @@ window.MP_CTX={T,scene,P,cam,M,TICKS,collide};
   {id:'n1',type:'note',title:'[복구 로그 07] 가정통신문: 첫머리만 들어도 다 아는 이야기',text:'분명히 말씀드립니다. 여름방학은 7월 셋째 주에 시작합니다.\n리포트 과제는 방학 전날까지 담임선생님께 제출하세요.\n수업이 끝나면 교실 사물함을 모두 비워 주세요.\n거리에서 늦게까지 돌아다니지 말고 안전에 유의합시다.\n함께 쓰는 도서관 책은 방학 전에 꼭 반납해 주세요.\n으뜸가는 습관은 매일 한 쪽이라도 책을 읽는 것입니다.\n로비의 분실물은 방학 전까지 찾아가세요.\n\n각 줄의 첫 글자를 위에서부터 이어 읽어라.\n7월 조각은 진짜 도서관, 그 글이 가리키는 곳에 있다.',cat:'',in:'ecab1:0'},
   {id:'n3',type:'note',title:'[복구 로그 10] 축제 사진 설명',text:'설명이 일부만 남았다.\n"열람석의 모든 책상이 바라보는 쪽. 서서 말하는 사람이 쓰는 책상."\n초성: ㄱ ㅇ ㄷ\n\n10월 조각은 진짜 도서관 그 자리에 있다.',cat:'',in:'ecab2:0'},
   {id:'n03',type:'note',title:'[복구 로그 03] 새 학기 첫날',text:'3월 3일, 2026학년도 첫날.\n날짜의 두 숫자를 더해 백의 자리에 놓아라. 그 번호가 첫 번째 서가다.\n\n3월 조각은 진짜 도서관, 그 서가 끝 표지판 뒤에 있다.',cat:'',in:'f36:0'},
-  {id:'n05',type:'note',title:'[복구 로그 05] 스승의 날의 책',text:'5월 15일, 담임선생님 책상 위에 놓여 있던 책.\n청구기호: ○○○.○ ○○○ (선생님이 채울 칸)\n\n이 책이 세상에 처음 나온 해를 찾아라.\n책 맨 앞이나 맨 뒤에 제목·지은이·출판사가 모여 있는 쪽(판권면)이 있다. \'초판 1쇄\' 옆의 연도가 답이다.\n진짜 도서관 노란 소파 옆, 그해가 적힌 봉투에 5월 조각이 있다.',cat:'',in:'swcab:0'},
-  {id:'n06',type:'note',title:'[복구 로그 06] 뒤섞인 대출 카드',text:'대출 카드 8장의 순서가 뒤섞였다.\n카드는 진짜 도서관 대출대 앞 책 상자에 있다.\n\n서가에 꽂히는 순서대로 늘어놓고 뒷면 글자를 이어 읽어라.\n순서: 분류 번호 → 저자 기호(가나다순) → 권 번호\n예) 325.1 → 325.12 → 325.2 (소수점 아래는 한 자리씩 비교한다)',cat:'',in:'ecab3:4'},
-  {id:'n08',type:'note',title:'[복구 로그 08] 분리수거 미완료',text:'개학날 대청소 기록이 끊겼다.\n이 도서관 바닥 어딘가에 쓰레기 3개가 남아 있다.\n주워서 맞는 통에 넣으면 다음 기록이 복원된다.',cat:'',in:'swcab:1'},
-  {id:'n09',type:'note',title:'[복구 로그 09] 진로 조사서',text:'조사서 일부만 남았다.\n출석번호가 작은 사람부터, 꿈과 가장 가까운 분류 번호의 첫 숫자를 이어 4자리를 만들어라.\n분류 번호: 000 총류 · 100 철학 · 200 종교 · 300 사회과학 · 400 자연과학 · 500 기술과학 · 600 예술 · 700 언어 · 800 문학 · 900 역사\n\n다온 (14번) 작곡가\n가람 (3번) 판사\n라온 (21번) 철학 교수\n나래 (9번) 천문학자\n\n진짜 도서관 창가 바의 자물쇠 주머니가 이 숫자로 열린다.',cat:'',in:'ecab3:1'},
-  {id:'n11',type:'note',title:'[복구 로그 11] 수능 응원 게시판',text:'게시판에 책 한 권의 기록만 남았다.\n『○○○』 ○○○ 지음 (선생님이 채울 칸)\n\n이 책의 위치를 복원하라.\n책 위치를 알려 주는 기계가 진짜 도서관에 있다. 11월 조각은 그 책 속에 있다.',cat:'',in:'ecab1:2'},
+  {id:'n05',type:'note',title:'[복구 로그 05] 스승의 날의 책',text:'5월 15일, 담임선생님 책상 위에 놓여 있던 책.\n청구기호: ○○○.○ ○○○ (선생님이 채울 칸)\n\n이 책이 세상에 처음 나온 해를 찾아라.\n책 맨 앞이나 맨 뒤에 제목·지은이·출판사가 모여 있는 쪽(판권면)이 있다. \'초판 1쇄\' 옆의 연도가 답이다.\n진짜 도서관 노란 소파 옆, 그해가 적힌 봉투에 5월 조각이 있다.',cat:'',at:{x:2.925,y:.97,z:-3.3,rz:1.5708}},
+  {id:'n06',type:'note',title:'[복구 로그 06] 뒤섞인 대출 카드',text:'대출 카드 8장의 순서가 뒤섞였다.\n카드는 진짜 도서관 대출대 앞 책 상자에 있다.\n\n서가에 꽂히는 순서대로 늘어놓고 뒷면 글자를 이어 읽어라.\n순서: 분류 번호 → 저자 기호(가나다순) → 권 번호\n예) 325.1 → 325.12 → 325.2 (소수점 아래는 한 자리씩 비교한다)',cat:'',at:{x:-3.5,z:-.95}},
+  {id:'n08',type:'note',title:'[복구 로그 08] 분리수거 미완료',text:'개학날 대청소 기록이 끊겼다.\n도서관에 버려진 음료 캔 · 페트병 · 기름 묻은 휴지, 이 세 개를 찾아 맞는 통에 넣어라.\n(다른 쓰레기는 넣어도 되고 안 넣어도 된다. 넣는다면 맞는 통에.)\n세 개가 다 맞으면 다음 기록이 복원된다.',cat:'',at:{x:-9.9,y:.002,z:4.5}},
+  {id:'n09',type:'note',title:'[복구 로그 09] 진로 조사서',text:'조사서 일부만 남았다.\n출석번호가 작은 사람부터, 꿈과 가장 가까운 분류 번호의 첫 숫자를 이어 4자리를 만들어라.\n분류 번호: 000 총류 · 100 철학 · 200 종교 · 300 사회과학 · 400 자연과학 · 500 기술과학 · 600 예술 · 700 언어 · 800 문학 · 900 역사\n\n다온 (14번) 작곡가\n가람 (3번) 판사\n라온 (21번) 철학 교수\n나래 (9번) 천문학자\n\n진짜 도서관 창가 바의 자물쇠 주머니가 이 숫자로 열린다.',cat:'',at:{x:-11.6,z:-10.3}},
+  {id:'n11',type:'note',title:'[복구 로그 11] 수능 응원 게시판',text:'게시판에 책 한 권의 기록만 남았다.\n『○○○』 ○○○ 지음 (선생님이 채울 칸)\n\n이 책의 위치를 복원하라.\n책 위치를 알려 주는 기계가 진짜 도서관에 있다. 11월 조각은 그 책 속에 있다.',cat:'',at:{x:7.5,y:.002,z:8.55}},
   {id:'n12',type:'note',title:'[복구 로그 12] 복구 방법',text:'조각마다 앞면에 그달 행사 그림, 뒷면에 글자 하나가 있다.\n조각 9개를 행사가 일어난 순서대로 놓고 뒷면 글자를 이으면 복구 코드 문장이 된다.\n\n마지막 상자는 진짜 도서관 대출대에 있다.',cat:'',in:'f36:3'},
+  {id:'m1',type:'note',color:'#ffe9a8',title:'쪽지',text:'체육대회 기억나?\n계주 마지막 바퀴에서 역전.\n다음 날 다 목이 쉬었다.',cat:'',at:{x:-5.85,z:3.6}},
+  {id:'m2',type:'note',color:'#cdeffd',title:'쪽지',text:'중간고사 끝난 날.\n다 같이 떡볶이 먹으러 감.\n점수 얘기는 금지였다.',cat:'',at:{x:5.55,z:4.4}},
+  {id:'m3',type:'note',color:'#ffd6e0',title:'쪽지',text:'축제 무대 리허설 일곱 번째.\n이제 안 틀린다.\n…아마도.',cat:'',at:{x:-10.3,z:-10.3}},
+  {id:'m4',type:'note',color:'#d8f5c8',title:'쪽지',text:'현장체험학습 날 비가 왔다.\n우산 하나에 셋.\n그래도 재밌었음.',cat:'',at:{x:-1.0,y:.002,z:7.0}},
+  {id:'m5',type:'note',color:'#ffe9a8',title:'쪽지',text:'자리 바꾸는 날.\n제비뽑기 다시 하자는 사람 꼭 있음.',cat:'',at:{x:3.65,z:3.6}},
+  {id:'m6',type:'note',color:'#e6dcff',title:'쪽지',text:'급식에 마라탕 나온 날.\n줄이 복도 끝까지.',cat:'',at:{x:9.5,z:-1.0}},
+  {id:'b1',type:'book',color:'#7a3b3b',title:'',text:'',cat:'',at:{x:-2.0,z:4.6}},
+  {id:'b2',type:'book',color:'#2f5d50',title:'',text:'',cat:'',at:{x:2.2,y:.002,z:-5.4}},
+  {id:'b3',type:'book',color:'#c08a2b',title:'',text:'',cat:'',at:{x:-3.95,z:7.8}},
+  {id:'b4',type:'book',color:'#3b4f7a',title:'',text:'',cat:'',at:{x:-6.6,z:-10.3}},
+  {id:'b5',type:'book',color:'#8a4f9e',title:'',text:'',cat:'',at:{x:-9.6,z:4.0}},
+  {id:'b6',type:'book',color:'#a33a2a',title:'',text:'',cat:'',at:{x:6.8,y:.002,z:-3.0}},
+  {id:'t1',type:'cup',title:'',text:'',cat:'general',opt:1,at:{x:1.75,z:7.0}},
+  {id:'t2',type:'paper',title:'',text:'',cat:'general',opt:1,at:{x:-3.0,y:.002,z:-3.5}},
+  {id:'t3',type:'can',color:'#2a7d3a',title:'',text:'',cat:'can',opt:1,at:{x:0.0,z:-10.3}},
+  {id:'t4',type:'paper',title:'',text:'',cat:'general',opt:1,at:{x:7.4,y:.002,z:5.6}},
+  {id:'t5',type:'pet',color:'#d0392f',title:'',text:'',cat:'plastic',opt:1,at:{x:-2.05,z:8.3}},
   {id:'d1',type:'note',title:'연체 도서 목록 (2학기)',text:'반납 예정일이 지난 책 12권.\n대출대에서 반납 처리해 주세요.\n\n(복구 기록 아님)',cat:'',in:'ecab3:0'},
   {id:'d2',type:'note',title:'도서부 회의 메모',text:'다음 주 대출대 당번: 월 김, 화 이, 수 박, 목 최, 금 정\n신간 라벨 붙이기는 목요일 점심.',cat:'',in:'ecab2:1'},
   {id:'d3',type:'note',title:'반납 처리 메모',text:'반납함 책은 하루 두 번 비우기.\n파손 도서는 사서실로.',cat:'',in:'f36:1'}];
@@ -712,7 +728,7 @@ window.MP_CTX={T,scene,P,cam,M,TICKS,collide};
  // element meshes (bottom at y=0)
  const CTc={};const canTex=col=>CTc[col]||(CTc[col]=TM(CT(128,64,g=>{g.fillStyle=col;g.fillRect(0,0,128,64);g.fillStyle='#fff';g.fillRect(0,26,128,9);g.font='900 18px sans-serif';g.fillText('SODA',36,58);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,4,128,4)})));
  const mkElem=e=>{const o=new T.Group();const add=(geo,mat,x,y,z)=>{const m=new T.Mesh(geo,typeof mat==='string'?M(mat):mat);m.position.set(x,y,z);o.add(m);return m};let hy=.06;
-  if(e.type==='note'){add(new T.BoxGeometry(.1,.006,.075),e.color||'#fffdf2',0,.003,0);const f=add(new T.BoxGeometry(.1,.004,.036),e.color||'#f4efdd',0,.01,.018);f.rotation.x=-.25;hy=.03}
+  if(e.type==='note'){add(new T.BoxGeometry(.1,.006,.075),e.color||'#f6e2ae',0,.003,0);const f=add(new T.BoxGeometry(.1,.004,.036),e.color||'#ead08a',0,.01,.018);f.rotation.x=-.25;hy=.03}
   else if(e.type==='can'){const s=add(new T.CylinderGeometry(.033,.033,.115,18),canTex(e.color||'#d23a32'),0,.0575,0);add(new T.CylinderGeometry(.028,.033,.008,18),'#c7ccd0',0,.119,0);add(new T.CylinderGeometry(.03,.03,.004,18),'#aeb4b8',0,.002,0)}
   else if(e.type==='pet'){add(new T.CylinderGeometry(.035,.035,.15,16),new T.MeshLambertMaterial({color:'#cfe9f6',transparent:true,opacity:.6}),0,.075,0);add(new T.CylinderGeometry(.015,.035,.035,16),new T.MeshLambertMaterial({color:'#cfe9f6',transparent:true,opacity:.6}),0,.168,0);add(new T.CylinderGeometry(.0355,.0355,.045,16),e.color||'#2f6fd0',0,.08,0);add(new T.CylinderGeometry(.016,.016,.018,12),'#1e4fa8',0,.194,0);hy=.1}
   else if(e.type==='paper'||e.type==='tissue'){const tis=e.type==='tissue';const g=new T.IcosahedronGeometry(.045,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const k=.75+((Math.sin(i*12.9898)*43758.5453)%1+1)%1*.45;p.setXYZ(i,p.getX(i)*k,p.getY(i)*k*.85,p.getZ(i)*k)}g.computeVertexNormals();add(g,new T.MeshPhongMaterial({color:e.color||(tis?'#fbf8f0':'#f2f0ea'),flatShading:true,shininess:0}),0,.038,0);if(tis){for(const [sx,sy,sz,r] of [[.025,.05,.02,.018],[-.02,.03,.03,.013],[.01,.07,-.02,.012]]){add(new T.SphereGeometry(r,8,6),new T.MeshPhongMaterial({color:'#d4a640',shininess:40}),sx,sy,sz).scale.set(1,.35,1)}}hy=.04}
@@ -734,7 +750,7 @@ window.MP_CTX={T,scene,P,cam,M,TICKS,collide};
  const floorY=(x,z)=>{ray.set(_v.set(x,1.95,z),_w.set(0,-1,0));ray.far=3;const h=firstHit(isElem);return h?h.point.y:0};
  scene.updateMatrixWorld(true);
  for(const e of ELEMS){const r={e,obj:mkElem(e),where:{}};R[e.id]=r;const C=e.in&&CONT[e.in];
-  if(C)putCont(r,C);else{const at=e.at||{x:0,z:0};putFree(r,new T.Vector3(at.x,e.at&&e.at.y!=null?e.at.y:floorY(at.x,at.z),at.z),(e.id.charCodeAt(e.id.length-1)%7)*.9)}}
+  if(C)putCont(r,C);else{const at=e.at||{x:0,z:0};putFree(r,new T.Vector3(at.x,e.at&&e.at.y!=null?e.at.y:floorY(at.x,at.z),at.z),at.ry!=null?at.ry:(e.id.charCodeAt(e.id.length-1)%7)*.9);if(at.rx||at.rz)r.obj.rotation.set(at.rx||0,r.obj.rotation.y,at.rz||0)}}
  // holding
  if(!cam.parent)scene.add(cam);
  const pickUp=r=>{if(hand){toast('손에 든 것을 먼저 내려놓아요');return}takeOut(r);r.where={t:'hand'};hand=r;cam.add(r.obj);r.obj.visible=true;r.obj.position.set(.17,-.2,-.42);r.obj.rotation.set(.35,.5,0);sendObj(r);
@@ -745,7 +761,7 @@ window.MP_CTX={T,scene,P,cam,M,TICKS,collide};
  const throwTo=(p,done)=>{const r=hand;hand=null;busy=true;const a=r.obj.getWorldPosition(new T.Vector3());scene.add(r.obj);r.obj.position.copy(a);const d=Math.min(.75,.3+a.distanceTo(p)*.12);FL.push({o:r.obj,a,b:p.clone(),h:.12+a.distanceTo(p)*.08,t0:performance.now(),d,done:()=>{busy=false;done(r);sendObj(r)}})};
  // 같은 모둠 친구가 옮긴 물건을 내 화면에도 옮긴다
  const slotPos=C=>{const n=C.items.length;return C.g.localToWorld(new T.Vector3(C.slot[0]+((n%3)-1)*C.sw/3,C.slot[1],C.slot[2]))};
- window.ELEM_APPLY=(k,o)=>{const r=R[k];if(!r||!o||r===hand)return;
+ window.ELEM_APPLY=(k,o)=>{if(k.slice(0,2)==='D_'){const C=CONT[k.slice(2)];if(C&&o){C.open=!!o.o;window.MP_REACH&&MP_REACH(o.by)}return}const r=R[k];if(!r||!o||r===hand)return;
   if(o.t==='hand'){takeOut(r);if(r.obj.parent)r.obj.parent.remove(r.obj);r.where={t:'rhand'};r.holder=o.by;return}
   let to=null;if(o.t==='cont'&&CONT[o.c])to=slotPos(CONT[o.c]);else if(o.t==='bin'&&BINS[o.k]){to=BINS[o.k].hole.getWorldPosition(new T.Vector3());to.y+=.02}else if(o.t==='free')to=new T.Vector3(+o.x||0,+o.y||0,+o.z||0);if(!to)return;
   const from=r.obj.parent&&r.where.t!=='bin'?r.obj.getWorldPosition(new T.Vector3()):(window.MP_PEERPOS&&MP_PEERPOS(o.by))||to.clone().add(new T.Vector3(0,.6,0));
@@ -754,15 +770,55 @@ window.MP_CTX={T,scene,P,cam,M,TICKS,collide};
    if(o.t==='cont')putCont(r,CONT[o.c]);else if(o.t==='bin'){r.obj.visible=false;r.where={t:'bin',k:o.k};BINS[o.k].items.push(r);check(o.k,true)}else putFree(r,to,+o.ry||0)}})};
  window.ELEM_DROP=peer=>{for(const r of Object.values(R))if(r.where.t==='rhand'&&r.holder===peer){r.holder=null;const C=r.e.in&&CONT[r.e.in];if(C)putCont(r,C);else{const at=r.e.at||{x:0,z:0};putFree(r,new T.Vector3(at.x,at.y!=null?at.y:0,at.z),0)}}};
  window.MK_ELEM=k=>R[k]?mkElem(R[k].e):null;
- const LOGN=ELEMS.filter(e=>e.type==='note'&&/^\[복구 로그/.test(e.title||'')).length;let logs={};try{logs=JSON.parse(sessionStorage.getItem('lib3d_logs')||'{}')}catch(_){}
- const lc=document.createElement('div');lc.id='logc';lc.style.cssText="display:none;position:fixed;left:10px;top:52px;z-index:6;background:rgba(20,33,61,.82);color:#fff;font:700 14px 'Noto Sans KR',sans-serif;padding:7px 12px;border-radius:16px;pointer-events:none";document.body.appendChild(lc);
- $('start').addEventListener('click',()=>setTimeout(()=>{if($('intro').classList.contains('hide'))lc.style.display=''},60));if($('intro').classList.contains('hide'))lc.style.display='';
- const drawLC=()=>{lc.textContent='찾은 복구 로그 '+Object.keys(logs).length+' / '+LOGN};drawLC();
- const logSeen=r=>{if(!/^\[복구 로그/.test(r.e.title||''))return;if(!logs[r.e.id]){logs[r.e.id]=1;try{sessionStorage.setItem('lib3d_logs',JSON.stringify(logs))}catch(_){}drawLC()}};
+ // ---- 수사노트: 읽은 복구 로그 · 쪽지 · NPC에게 들은 말을 모아 본다 (이 기기, 오늘 하루) ----
+ const isLog=e=>/^\[복구 로그/.test(e.title||'');const logNo=e=>{const m=/로그 (\d+)/.exec(e.title||'');return m?+m[1]:99};
+ const LOGS=ELEMS.filter(e=>e.type==='note'&&isLog(e)).sort((a,b)=>logNo(a)-logNo(b)),LOGN=LOGS.length;
+ const NBK='lib3d_nb_'+(()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')})();
+ let NB={logs:{},notes:{},talk:[]};try{Object.assign(NB,JSON.parse(localStorage.getItem(NBK)||'{}'))}catch(_){}
+ const logs=NB.logs;const saveNB=()=>{try{localStorage.setItem(NBK,JSON.stringify(NB))}catch(_){}};X0.NB=NB;
+ const nbs=document.createElement('style');nbs.textContent="#logc{display:none;position:fixed;left:10px;top:52px;z-index:6;background:rgba(20,33,61,.86);color:#fff;font:700 14px 'Noto Sans KR',sans-serif;padding:8px 13px;border-radius:16px;border:0;cursor:pointer}#logc b{color:#ffd166;margin-right:6px}#logc.pop{animation:lcp .6s}@keyframes lcp{40%{transform:scale(1.15);background:#b5651d}}"+
+  "#nb{position:fixed;inset:0;z-index:12;background:rgba(10,16,30,.72);display:flex;align-items:center;justify-content:center;padding:14px}#nb.hide{display:none}#nbk{width:min(94vw,440px);height:min(86vh,680px);background:#7a4a2a;border-radius:14px;padding:10px;box-shadow:0 16px 40px rgba(0,0,0,.5);display:flex;flex-direction:column}"+
+  "#nbh{display:flex;align-items:center;color:#f6e7c8;font:900 18px 'Noto Sans KR',sans-serif;padding:2px 6px 8px}#nbh span{flex:1}#nbh button{border:0;background:#f6e7c8;color:#5a341b;font:800 14px 'Noto Sans KR',sans-serif;border-radius:10px;padding:7px 12px}"+
+  "#nbt{display:flex;gap:4px}#nbt button{flex:1;border:0;border-radius:10px 10px 0 0;background:#c9a679;color:#4a2c16;font:800 14px 'Noto Sans KR',sans-serif;padding:8px 2px}#nbt button.on{background:#fbf3e1}"+
+  "#nbp{flex:1;overflow:auto;background:#fbf3e1;border-radius:0 0 10px 10px;padding:12px 14px;color:#2b2118;font:15px/1.55 'Noto Sans KR',sans-serif;background-image:repeating-linear-gradient(#fbf3e1 0 27px,#ead9b8 27px 28px)}"+
+  "#nbp .en{border-bottom:1px dashed #cdb48a;padding:8px 0}#nbp .en h4{margin:0 0 4px;font:900 15px 'Noto Sans KR',sans-serif;color:#7a3b12}#nbp .en p{margin:0;white-space:pre-wrap}#nbp .no h4{color:#a8977d}#nbp .no p{color:#a8977d}#nbp .who{font-weight:800;color:#2a5a8a}#nbp .emp{color:#8a7a62;padding:20px 0;text-align:center}";
+ document.head.appendChild(nbs);
+ const lc=document.createElement('button');lc.id='logc';lc.type='button';document.body.appendChild(lc);
+ $('start').addEventListener('click',()=>setTimeout(()=>{if($('intro').classList.contains('hide'))lc.style.display='block'},60));if($('intro').classList.contains('hide'))lc.style.display='block';
+ const drawLC=()=>{lc.innerHTML='<b>수사노트</b>복구 로그 '+LOGS.filter(e=>logs[e.id]).length+' / '+LOGN};drawLC();
+ const pop=()=>{lc.classList.remove('pop');void lc.offsetWidth;lc.classList.add('pop')};
+ const logSeen=r=>{const e=r.e;if(e.type!=='note')return;if(isLog(e)){if(!logs[e.id]){logs[e.id]=1;saveNB();drawLC();pop()}}else if(!NB.notes[e.id]){NB.notes[e.id]=1;saveNB();pop()}};
+ X0.heard=(who,text)=>{if(!NB.talk.some(t=>t.w===who&&t.x===text)){NB.talk.push({w:who,x:text});saveNB();pop()}};
+ const nb=document.createElement('div');nb.id='nb';nb.className='hide';nb.innerHTML='<div id="nbk"><div id="nbh"><span>수사노트</span><button type="button" id="nbx">닫기</button></div><div id="nbt"><button type="button" data-t="l" class="on">복구 로그</button><button type="button" data-t="n">쪽지</button><button type="button" data-t="t">들은 말</button></div><div id="nbp"></div></div>';document.body.appendChild(nb);
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let tab='l';
+ const drawNB=()=>{nb.querySelectorAll('#nbt button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));let h='';
+  if(tab==='l')h=LOGS.map(e=>logs[e.id]?'<div class="en"><h4>'+esc(e.title)+'</h4><p>'+esc(e.text)+'</p></div>':'<div class="en no"><h4>[복구 로그 '+String(logNo(e)).padStart(2,'0')+'] ???</h4><p>아직 못 찾음</p></div>').join('');
+  else if(tab==='n'){const ns=ELEMS.filter(e=>e.type==='note'&&!isLog(e)&&NB.notes[e.id]);h=ns.length?ns.map(e=>'<div class="en"><h4>'+esc(e.title||'쪽지')+'</h4><p>'+esc(e.text)+'</p></div>').join(''):'<div class="emp">읽은 쪽지가 여기 모여요.</div>'}
+  else h=NB.talk.length?NB.talk.map(t=>'<div class="en"><p><span class="who">'+esc(t.w)+'</span> — '+esc(t.x)+'</p></div>').join(''):'<div class="emp">도서관 선생님이나 책 읽는 학생에게 말을 걸어 보세요.<br>들은 힌트가 여기 모여요.</div>';
+  $('nbp').innerHTML=h;$('nbp').scrollTop=0};
+ lc.addEventListener('click',e=>{e.stopPropagation();window.RESET_JOY&&RESET_JOY();drawNB();nb.classList.remove('hide')});
+ nb.addEventListener('click',e=>{const b=e.target.closest('#nbt button');if(b){tab=b.dataset.t;drawNB();return}if(e.target.id==='nbx'||e.target===nb)nb.classList.add('hide')});
+ // ---- NPC: 말을 걸면 아직 못 찾은 복구 로그의 위치 힌트 ----
+ const HINT={n03:'첫 기록은 사서실 앞, 대출대 뒤 낮은 수납장 첫 칸에 있어.',n2:'방음부스 문 열어 봤니? 안쪽 책상 위를 봐.',n05:'노란 소파 바로 뒤 통로. 800 문학 서가 책 사이에 종이가 끼어 있어.',
+  n06:'반납 북카트 위, 책들 사이를 봐.',n1:'동쪽 끝 낮은 수납장. 문 네 개짜리, 첫 칸.',n08:'사서실 앞 회의 테이블 밑 바닥.',n09:'창가 바 테이블 서쪽 맨 끝자리.',
+  n3:'전자칠판 옆 키 큰 수납장, 위쪽 칸.',n11:'열람석 맨 뒤 오른쪽 구석 책상 밑.',n12:'마지막 기록도 대출대 뒤 낮은 수납장. 맨 끝 칸.'};
+ window.NPCS=[
+  {id:'lib',name:'도서관 선생님',adult:1,x:-5.45,z:.45,ry:Math.PI/2,any:1,
+   first:'복구 로그는 모두 10장이야. 문을 열고 쪽지를 눌러 읽어. 읽은 건 왼쪽 위 수사노트에 모여.',done:'10장 다 찾았구나. 이제 진짜 도서관에서 조각을 찾을 차례야.'},
+  {id:'r1',name:'책 읽는 학생',x:2.3,z:-1.9,ry:0,sit:.43,f:1,h:'l',logs:['n05','n2'],idle:['쉿. 지금 제일 재밌는 장면이야.','이 소파 자리는 내가 먼저 맡았어.']},
+  {id:'r2',name:'책 읽는 학생',x:5.22,z:7.7,ry:Math.PI/2,sit:.5,logs:['n11','n1','n3'],idle:['시험 끝나서 겨우 읽는 중.','도서관 의자가 교실 의자보다 편해.']},
+  {id:'r3',name:'책 읽는 학생',x:-8.5,z:-9.72,ry:Math.PI,sit:.76,f:1,h:'s',logs:['n09','n06','n08'],idle:['창밖 보면서 읽으면 잘 읽혀.','여기 자리 햇빛 좋아.']}];
+ const npcIdx={};
+ window.NPC_TALK=(id,sx,sy)=>{const n=NPCS.find(q=>q.id===id);if(!n)return;const k=npcIdx[id]=(npcIdx[id]||0);npcIdx[id]=k+1;let line;
+  const miss=(n.any?LOGS.map(e=>e.id):n.logs).filter(i=>!logs[i]);
+  if(n.any){if(k===0&&!LOGS.some(e=>logs[e.id]))line=n.first;else if(!miss.length)line=n.done;else{const hk=npcIdx[id+'h']||0;npcIdx[id+'h']=hk+1;line=HINT[miss[hk%Math.min(2,miss.length)]]}}
+  else line=miss.length?HINT[miss[k%miss.length]]:n.idle[k%n.idle.length];
+  if(line&&line!==n.first&&line!==n.done&&!(n.idle||[]).includes(line))X0.heard(n.name,line);
+  showCard('paper talk',n.name,line,sx,sy,null)};
  const binNames=()=>BINS.map(b=>b.name);
- const check=(k,remote)=>{const rec=Object.values(R).filter(r=>CATS[r.e.cat]!=null);const inb=Object.values(R).filter(r=>r.where.t==='bin');
+ const check=(k,remote)=>{const rec=Object.values(R).filter(r=>CATS[r.e.cat]!=null&&!r.e.opt);const inb=Object.values(R).filter(r=>r.where.t==='bin');
   if(!rec.length||!rec.every(r=>r.where.t==='bin')){if(!remote)toast(BINS[k].name+'에 넣었어요');return}
-  const wrong=inb.some(r=>CATS[r.e.cat]!==r.where.k);if(wrong){toast('어딘가 잘못 버린 것 같아… 다시 꺼내 볼까?');solved=false;return}
+  const wrong=inb.some(r=>CATS[r.e.cat]!=null&&CATS[r.e.cat]!==r.where.k);if(wrong){toast('어딘가 잘못 버린 것 같아… 다시 꺼내 볼까?');solved=false;return}
   if(!solved){solved=true;toast('딸깍!');setTimeout(()=>showCard('paper',PUZZLE.title||'',PUZZLE.answer||''),650)}};
  // one tap: returns true when it did something
  window.HITDIST=(sx,sy)=>{_v.set(sx/innerWidth*2-1,-(sy/innerHeight)*2+1,.5);ray.setFromCamera(_v,cam);ray.far=6;const h=firstHit();return h?h.distance:1e9};
@@ -772,10 +828,11 @@ window.MP_CTX={T,scene,P,cam,M,TICKS,collide};
   if(he&&he!==h&&!hs.some(x=>x.distance<he.distance-.25&&!openLeaf(x)&&!isElem(x)))h=he;
   if(h&&openLeaf(h)&&he&&he.distance<h.distance+.8)h=he;X0.lh=h;let a=h?actOf(h.object):null;
   // small things are hard to hit with a thumb: take the nearest element on screen if nothing closer is in the way
-  if(!a||a.k!=='elem'){let best=null,bd=Math.max(46,innerWidth*.06);for(const r of Object.values(R)){if(r===hand||r.where.t==='bin'||r.where.t==='rhand'||!r.obj.parent||hidden(r.obj))continue;const wp=r.obj.getWorldPosition(new T.Vector3());wp.y+=.04;const dist=wp.distanceTo(cam.position);if(dist>3)continue;if(h&&!openLeaf(h)&&dist>h.distance+.35)continue;const q=wp.clone().project(cam);if(q.z>1)continue;const d=Math.hypot((q.x+1)/2*innerWidth-sx,(1-q.y)/2*innerHeight-sy);if(d<bd){bd=d;best=r}}if(best)a={k:'elem',e:best.e.id}}
-  if(a&&a.k==='door'){const C=CONT[a.c];C.open=!C.open;return true}
+  if(!a||(a.k!=='elem'&&a.k!=='npc')){let best=null,bd=Math.max(46,innerWidth*.06);for(const r of Object.values(R)){if(r===hand||r.where.t==='bin'||r.where.t==='rhand'||!r.obj.parent||hidden(r.obj))continue;const wp=r.obj.getWorldPosition(new T.Vector3());wp.y+=.04;const dist=wp.distanceTo(cam.position);if(dist>3)continue;if(h&&!openLeaf(h)&&dist>h.distance+.35)continue;const q=wp.clone().project(cam);if(q.z>1)continue;const d=Math.hypot((q.x+1)/2*innerWidth-sx,(1-q.y)/2*innerHeight-sy);if(d<bd){bd=d;best=r}}if(best)a={k:'elem',e:best.e.id}}
+  if(a&&a.k==='door'){const C=CONT[a.c];C.open=!C.open;if(window.MP_OBJ)try{MP_OBJ('D_'+C.id,{t:'door',o:C.open?1:0})}catch(_){}return true}
+  if(a&&a.k==='npc'){window.NPC_TALK&&NPC_TALK(a.id,sx,sy);return true}
   if(a&&a.k==='elem'){const r=R[a.e];if(!r)return false;if(hand){toast('손에 든 것을 먼저 내려놓아요');return true}
-   if(r.e.text||r.e.title){if(r.e.type==='note')logSeen(r);showCard(r.e.type==='note'?'paper':'obj',r.e.title||'',r.e.text||'',sx,sy,r.e.type==='note'?null:()=>pickUp(r));return true}pickUp(r);return true}
+   if(r.e.text||r.e.title){if(r.e.type==='note')logSeen(r);const stk=r.e.type==='note'&&!isLog(r.e)&&r.e.color;showCard(stk?'sticky':r.e.type==='note'?'paper':'obj',stk?'':r.e.title||'',r.e.text||'',sx,sy,r.e.type==='note'?null:()=>pickUp(r));return true}pickUp(r);return true}
   // the recycling cabinet: which opening is closest to where the tap landed
   let bk=-1;if(h){let bd=.4;BINS.forEach((B,k)=>{const wp=B.hole.getWorldPosition(new T.Vector3());const d=Math.hypot(wp.x-h.point.x,wp.z-h.point.z);if(d<bd&&h.point.y>.3&&h.point.y<1.05){bd=d;bk=k}})}
   if(bk>=0){const B=BINS[bk];if(hand){const wp=B.hole.getWorldPosition(new T.Vector3());wp.y+=.02;throwTo(wp,r=>{r.obj.visible=false;r.where={t:'bin',k:bk};B.items.push(r);check(bk)});return true}
@@ -892,8 +949,8 @@ const TXC={};function MP_TEX(k){if(TXC[k])return TXC[k];const {T}=window.MP_CTX,
  if(k==='skirt'){x.fillStyle='#5e1f2b';x.fillRect(0,0,64,64);x.fillStyle='rgba(20,22,45,.55)';for(let i=0;i<64;i+=16){x.fillRect(i,0,6,64);x.fillRect(0,i,64,6)}x.fillStyle='rgba(200,170,170,.35)';for(let i=8;i<64;i+=16){x.fillRect(i,0,1,64);x.fillRect(0,i,64,1)}}
  else{x.fillStyle='#1b2548';x.fillRect(0,0,64,64);x.strokeStyle='rgba(160,180,215,.7)';x.lineWidth=3;for(let i=-64;i<64;i+=14){x.beginPath();x.moveTo(i,64);x.lineTo(i+64,0);x.stroke()}}
  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;if(k==='skirt')t.repeat.set(3,1);return TXC[k]=new T.MeshLambertMaterial({map:t})}
-function avatar(C,s,h,name){const {T,M}=C,g=new T.Group();
- const sk=M('#f1c9a5'),hr=M('#2b201a'),jk=M('#1f2847'),sh=M('#b4cbe8'),pt=M('#7b7f87'),shoe=M('#1d1d1d'),eye=M('#1a1a1a'),sock=M('#1e2235'),btn=M('#0f1428');
+function avatar(C,s,h,name,op){op=op||{};const {T,M}=C,g=new T.Group();if(op.adult)s='m';
+ const sk=M('#f1c9a5'),hr=M(op.adult?'#3a2a22':'#2b201a'),jk=M(op.adult?'#9b8467':'#1f2847'),sh=M(op.adult?'#f3f1ea':'#b4cbe8'),pt=M(op.adult?'#34373e':'#7b7f87'),shoe=M('#1d1d1d'),eye=M('#1a1a1a'),sock=M('#1e2235'),btn=M('#0f1428');
  const tie=MP_TEX('tie'),sko=MP_TEX('skirt');
  const S=(r,w,hh)=>new T.SphereGeometry(r,w||20,hh||14),Cy=(a,b,l,n)=>new T.CylinderGeometry(a,b,l,n||14);
  const head=new T.Mesh(S(.17,24,16),sk);head.position.y=1.43;head.scale.set(1,1.06,1);g.add(head);
@@ -910,14 +967,18 @@ function avatar(C,s,h,name){const {T,M}=C,g=new T.Group();
  const body=new T.Mesh(Cy(.15,.17,.46,20),jk);body.position.y=1.03;g.add(body);
  const sh1=new T.Mesh(S(.15),jk);sh1.scale.set(1.2,.5,1);sh1.position.y=1.24;g.add(sh1);
  const shirt=new T.Mesh(new T.BoxGeometry(.12,.2,.02),sh);shirt.position.set(0,1.15,.15);g.add(shirt);
- const ti=new T.Mesh(new T.BoxGeometry(.036,.17,.022),tie);ti.position.set(0,1.13,.162);g.add(ti);
+ if(!op.adult){const ti=new T.Mesh(new T.BoxGeometry(.036,.17,.022),tie);ti.position.set(0,1.13,.162);g.add(ti)}else{const ly=new T.Mesh(new T.BoxGeometry(.012,.2,.01),M('#2a6fdb'));ly.position.set(-.03,1.15,.165);ly.rotation.z=-.25;g.add(ly);const cd=new T.Mesh(new T.BoxGeometry(.06,.08,.008),M('#ffffff'));cd.position.set(0,1.02,.172);g.add(cd)}
  for(const sd of[-1,1]){const lp=new T.Mesh(new T.BoxGeometry(.075,.24,.024),jk);lp.position.set(sd*.058,1.12,.166);lp.rotation.z=-sd*.32;g.add(lp)}
  for(const yy of[1.0,.9]){const b=new T.Mesh(S(.014,8,6),btn);b.position.set(.02,yy,.172);g.add(b)}
- for(const sd of[-1,1]){const arm=new T.Mesh(Cy(.045,.05,.42,10),jk);arm.position.set(sd*.21,1.02,0);arm.rotation.z=sd*.12;g.add(arm);
-  const hd=new T.Mesh(S(.05,10,8),sk);hd.position.set(sd*.235,.79,0);g.add(hd)}
+ for(const sd of[-1,1]){const ag=new T.Group();ag.position.set(sd*.2,1.22,0);ag.rotation.z=sd*.12;ag.name='arm';ag.userData.sd=sd;g.add(ag);const arm=new T.Mesh(Cy(.045,.05,.42,10),jk);arm.position.y=-.2;ag.add(arm);
+  const hd=new T.Mesh(S(.05,10,8),sk);hd.position.y=-.44;ag.add(hd)}
  if(s==='f'){const sk2=new T.Mesh(Cy(.17,.25,.3,20),sko);sk2.position.y=.7;g.add(sk2)}
  else{const hip=new T.Mesh(Cy(.17,.17,.12,18),pt);hip.position.y=.78;g.add(hip)}
- for(const sd of[-1,1]){const lg=new T.Group();lg.position.set(sd*.08,.8,0);lg.name='leg';lg.userData.sd=sd;
+ if(op.sit){const hipY=.8,L=op.sit+.07;const lm=s==='f'?sk:pt;for(const sd of[-1,1]){const th=new T.Mesh(Cy(.065,.06,.44,10),s==='f'?sko:pt);th.rotation.x=Math.PI/2;th.position.set(sd*.09,hipY,.2);g.add(th);if(s==='f'){const kn=new T.Mesh(Cy(.05,.05,.12,10),sk);kn.rotation.x=Math.PI/2;kn.position.set(sd*.09,hipY-.01,.42);g.add(kn)}
+   const sn=new T.Mesh(Cy(.05,.045,L,10),s==='f'?sock:pt);sn.position.set(sd*.09,hipY-L/2,.44);g.add(sn);const ft=new T.Mesh(new T.BoxGeometry(.1,.07,.2),shoe);ft.position.set(sd*.09,hipY-L+.035,.5);g.add(ft)}
+  for(const c of g.children)if(c.name==='arm'){c.rotation.x=-1.15;c.rotation.z=c.userData.sd*-.18}const bk=new T.Group();const cv1=new T.Mesh(new T.BoxGeometry(.3,.02,.2),M(op.book||'#2f6f8f'));bk.add(cv1);const pg=new T.Mesh(new T.BoxGeometry(.28,.026,.18),M('#f6f1e4'));pg.position.y=.012;bk.add(pg);bk.position.set(0,.98,.36);bk.rotation.x=.9;g.add(bk);
+  g.userData.sitOff=L-hipY}
+ else for(const sd of[-1,1]){const lg=new T.Group();lg.position.set(sd*.08,.8,0);lg.name='leg';lg.userData.sd=sd;
   if(s==='f'){const up=new T.Mesh(Cy(.05,.045,.42,10),sk);up.position.y=-.3;lg.add(up);const so=new T.Mesh(Cy(.048,.045,.3,10),sock);so.position.y=-.6;lg.add(so)}
   else{const up=new T.Mesh(Cy(.068,.06,.74,10),pt);up.position.y=-.39;lg.add(up)}
   const ft=new T.Mesh(new T.BoxGeometry(.1,.07,.2),shoe);ft.position.set(0,-.77,.04);lg.add(ft);g.add(lg)}
@@ -927,9 +988,16 @@ function avatar(C,s,h,name){const {T,M}=C,g=new T.Group();
  x.fillStyle='rgba(20,33,61,.78)';const r=20,x0=(256-w)/2;x.beginPath();x.moveTo(x0+r,8);x.arcTo(x0+w,8,x0+w,64,r);x.arcTo(x0+w,64,x0,64,r);x.arcTo(x0,64,x0,8,r);x.arcTo(x0,8,x0+w,8,r);x.fill();
  x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(name,128,37,224);
  const tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;const sp=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));sp.scale.set(.8,.225,1);sp.position.y=1.86;sp.renderOrder=5;g.add(sp);
- g.traverse(o=>{if(o.isMesh){o.castShadow=true}o.raycast=()=>{}});
+ g.traverse(o=>{if(o.isMesh){o.castShadow=!op.npc}o.raycast=()=>{}});
+ if(op.npc){const wr=new T.Group();wr.add(g);g.position.y=g.userData.sitOff||0;return wr}
  return g}
 window.MP_AVATAR=avatar;
+// NPC: 도서관 선생님, 책 읽는 학생 — 누르면 말을 건다 (NPC_TALK)
+(function npcs(){const C0=window.MP_CTX;if(!C0||!window.NPCS){return setTimeout(npcs,300)}const {T}=C0;
+ for(const n of NPCS){const g=avatar(C0,n.f?'f':'m',n.h||'s',n.name,{adult:n.adult,sit:n.sit,npc:1,book:n.book});g.position.set(n.x,0,n.z);g.rotation.y=n.ry||0;g.userData.act={k:'npc',id:n.id};
+  const px=new T.Mesh(new T.CylinderGeometry(.32,.32,1.5,8),new T.MeshBasicMaterial());px.visible=false;px.userData.proxy=1;px.position.y=.85;g.add(px);C0.scene.add(g);
+  if(C0.obstacles)C0.obstacles.push({x0:n.x-.28,x1:n.x+.28,z0:n.z-.28,z1:n.z+.28});
+  if(!n.sit){const inner=g.children[0];let ph=Math.random()*6;C0.TICKS.push(dt=>{ph+=dt;inner.rotation.y=Math.sin(ph*.4)*.25})}}})();
 
 const others=new Map();window.MP_DOTS=()=>{const a=[];for(const o of others.values())a.push({x:o.x,z:o.z});return a};let room=null,C=null;
 function clean(v,max){return String(v==null?'':v).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,max)}
@@ -948,7 +1016,9 @@ function tick(dt){const P=C.P;
   let dy=o.ty-o.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));o.yaw+=dy*a;
   const mv=d>.03;o.ph=mv?o.ph+dt*9:o.ph*.85;
   o.g.position.set(o.x,0,o.z);o.g.rotation.y=o.yaw+Math.PI;o.g.visible=Math.hypot(o.x-P.x,o.z-P.z)>.75;
-  o.g.children.forEach(c=>{if(c.name==='leg')c.rotation.x=Math.sin(o.ph)*.4*c.userData.sd*(mv?1:.2)})}
+  if(o.reach>0)o.reach=Math.max(0,o.reach-dt);const rk=o.reach>0?Math.sin(Math.min(1,(1.1-o.reach)/.35)*Math.PI/2)*Math.min(1,o.reach/.3):0;
+  o.g.children.forEach(c=>{if(c.name==='leg')c.rotation.x=Math.sin(o.ph)*.4*c.userData.sd*(mv?1:.2);if(c.name==='arm')c.rotation.x=c.userData.sd>0?-1.35*rk-Math.sin(o.ph)*.3*(mv?1:.1):Math.sin(o.ph)*.3*(mv?1:.1)})}
+window.MP_REACH=k=>{const o=others.get(k);if(o)o.reach=1.1};
  if(room){sendT+=dt;const x=Math.round(P.x*100)/100,z=Math.round(P.z*100)/100,y=Math.round(P.yaw*100)/100;
   const hh=window.LIBX&&LIBX.hand&&LIBX.hand(),hd=hh?hh.e.id:'';if(sendT>.1&&(x!==last.x||z!==last.z||Math.abs(y-last.y)>.05||hd!==last.hd||sendT>3)){sendT=0;last={x,z,y,hd};room.presence({n:me.n,s:me.s,h:me.h,x,z,y,hd}).catch(()=>{})}}}
 let sendT=0,last={};
