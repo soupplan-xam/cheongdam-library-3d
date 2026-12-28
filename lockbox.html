@@ -110,7 +110,7 @@ table.mt{border-collapse:collapse;font-size:18px}
 <main>
 <section class="scr" id="menu">
   <div class="hero">
-    <div><h2>사서 K의 잠긴 상자</h2><p>태블릿에서 연출 하나를 골라 띄워 두세요. 비밀번호와 문구는 오른쪽 위 '설정'을 2초간 길게 눌러 바꿀 수 있어요. 학생은 설정 화면을 볼 수 없어요.</p><p>연출 화면에는 목록 버튼이 없어서 학생이 밖으로 나갈 수 없어요. 선생님은 화면 맨 위 제목을 3초간 길게 누르면 이 목록으로 돌아와요.</p></div>
+    <div><h2>학급 기록 복구 · 태블릿</h2><p>2차시에는 모둠마다 태블릿 1대에 '복구 단말기'를 띄워 들고 다녀요. 주소 끝에 #dial을 붙여 열면 바로 그 화면이에요. 따로 입력할 설정은 없어요.</p><p>복구 단말기 하나로 5월 연도, 9월 3461, 마지막 0303을 모두 넣어요. 0303을 넣으면 마지막 문과 결말 영상으로 넘어가요. 선생님은 화면 맨 위 제목을 3초간 길게 누르면 이 목록으로 돌아와요.</p></div>
     <div class="boxwrap" id="heroBox"></div>
   </div>
   <div class="menu" id="menuList"></div>
@@ -140,7 +140,7 @@ table.mt{border-collapse:collapse;font-size:18px}
 </div></section>
 
 <section class="scr" id="scan"><div class="stage">
-  <h2>사서 인증</h2>
+  <h2>단말기 인증</h2>
   <div class="fp" id="fp"><svg viewBox="0 0 200 200" id="fpSvg"></svg><span class="bar"></span></div>
   <div class="prog"><i id="fpProg"></i></div>
   <p class="msg" id="scanMsg">손가락을 지문 위에 3초간 대고 있으세요</p>
@@ -206,33 +206,34 @@ table.mt{border-collapse:collapse;font-size:18px}
 {
 const $=id=>document.getElementById(id);
 const D={
-  dial:'4560',okDial:'철컥! 상자가 열렸다.\n상자 안 쪽지를 꺼내 보세요.',
-  safe:'19-9-4',okSafe:'금고가 열렸다.\n가장 오래된 영화가 문을 열어 주었다.',
-  pattern:'1-2-3-6-9',okPattern:'잠금 해제. 다음 QR은 지도 위 X 자리에 있다.',
-  scanMsg:'사서 K 인증 완료.\n일지 첫 장을 펼치세요.',
-  light:'688 서가\n맨 아래 칸',
-  morse:'5643',morseTable:'예',okMorse:'신호 해독 성공! 자물쇠 번호를 기억하세요.',
-  minutes:'45',
-  inv:'688=꿈\n1994=을\n410=찾\n4560=아',
-  journal:'[프롤로그]\n12월의 마지막 주, 청담고 도서관 사서 K가 사라졌다. 책상 위에는 반쯤 식은 커피와 낡은 일지 한 권만 남아 있었다.\n\n"나는 이 도서관의 책들 속에 열쇠를 숨겼다. 책을 펼치지 않는 사람에게는 문이 열리지 않는다. 숫자만 보는 사람은 길을 잃고, 문장을 끝까지 읽는 사람만 나를 찾을 것이다."\n\n그 아래에는 작은 글씨로 \'가장 오래된 영화가 첫 번째 문이다\'라고 적혀 있었다.\n\n독서로에서 그 책을 찾아 청구기호를 입력하라.\n정답: 688 정72ㅇ\n---\n[일지 2장]\n"나는 같은 책을 두 번 샀다. 한 권은 2020년에, 한 권은 2024년에. 제목도 같고 서가 자리도 같은데, 두 책은 서로 다른 책이다. 많은 사람이 이 차이를 모른 채 아무거나 집어 간다. 하지만 두 번째 책은 첫 번째 책보다 열여섯 쪽이 얇다."\n\nK가 두 번 산 책의 제목은?\n정답: 과학자가 되는 방법\n---\n[일지 3장]\n"이 사람은 대학을 졸업하고도 어느 회사에서도 받아 주지 않았다. 그래서 그는 세상을 회사 대신 썼다. 벽에, 버스에, 거리에 광고를 붙였다."\n\n326.14 이74ㄱ 책의 첫 장을 읽고, 선생님께 저자가 자신을 어떻게 소개하는지 한 문장으로 말하라. 선생님이 알려 주는 단어가 정답이다.\n정답: 광고',
-  finalCode:'0303',finalMsg:'기록 복구 완료. 상자 안 카드를 확인하라.'
+  dial:'3461=9월 기록 복구.\n9월 조각: 창가 바 테이블 밑 봉투\n#2019=5월 기록 복구.\n5월 조각: 노란 소파 밑 봉투',okDial:'철컥! 열렸다.',
+  safe:'9-3-4',okSafe:'금고가 열렸다.\n안에 든 카드를 확인하라.',
+  pattern:'1-5-9',okPattern:'잠금 해제. 선생님께 이 화면을 보여 주세요.',
+  scanMsg:'복구 단말기 인증 완료.\n시스템 날짜: 2026-03-03 (오류)',
+  light:'복구 코드는\n조각 뒷면에 있다',
+  morse:'0303',morseTable:'예',okMorse:'신호 해독 성공.',
+  minutes:'40',
+  inv:'600=복\n둥근테이블=구\n방음부스의책상위=드\n분리수거함=는\n북트럭둘째칸=삼\n3461=월\n강연대=삼',
+  journal:'[복구 기록 · 첫 페이지]\n학교 기록 서버 오류로 우리 반의 기록이 지워지고 날짜가 3월 3일로 돌아갔다.\n\n3월 3일, 2026학년도 첫날.\n날짜의 두 숫자를 더해 백의 자리에 놓아라. 그 번호가 첫 번째 서가다.\n\n정답: 600|6|600서가|예술|4번서가|4\n---\n첫 서가 확인.\n진짜 도서관, 그 서가 끝 표지판 뒤를 봐라.',
+  finalCode:'0303',finalMsg:'기록 복구 완료. 날짜가 오늘로 돌아왔다.'
 };
 const FIELDS=[
- ['dial','① 다이얼 자물쇠 비밀번호 (숫자, 자릿수 자유)'],['okDial','① 열렸을 때 문구','t'],
+ ['dial','① 복구 단말기 다이얼 (한 줄에 하나: 숫자=열렸을 때 문구. 줄 맨 앞 #은 꺼 둔 줄. 5월 책을 고르면 #을 지우고 2019를 초판 연도로 바꾸세요)','t'],['okDial','① 문구가 없을 때 기본 문구','t'],
  ['safe','② 금고 다이얼 번호 (0~39 숫자 3개, 하이픈으로)'],['okSafe','② 열렸을 때 문구','t'],
  ['pattern','③ 패턴 순서 (1~9, 하이픈으로. 1 2 3 / 4 5 6 / 7 8 9 배치)'],['okPattern','③ 해제 문구','t'],
  ['scanMsg','④ 지문 인증 후 문구','t'],
  ['light','⑤ 손전등으로 찾을 숨은 글씨','t'],
  ['morse','⑥ 모스부호 숫자'],['morseTable','⑥ 숫자 표 보기 버튼 (예/아니오)'],['okMorse','⑥ 해독 성공 문구','t'],
  ['minutes','⑦ 카운트다운 분'],
- ['inv','⑩ 인벤토리 (한 줄에 하나씩: 정답=카드 글자)','t'],
- ['journal','⑨ 일지 (장 사이는 --- 한 줄, 정답은 "정답: " 줄, 여러 정답은 | 로)','t'],
+ ['inv','⑩ 예비 글자 카드 (조각을 잃어버렸을 때: 정답=조각 뒷면 글자. 5월·11월은 책을 고른 뒤 추가)','t'],
+ ['journal','⑨ 복구 기록 (장 사이는 --- 한 줄, 정답은 "정답: " 줄, 여러 정답은 | 로)','t'],
  ['finalCode','⑪ 최종 비밀번호'],['finalMsg','⑪ 최종 문구','t']
 ];
 let S={...D};
-try{Object.assign(S,JSON.parse(localStorage.getItem('lockbox-v1')||'{}'))}catch(e){}
-if(S.finalCode==='5643'){S.finalCode='0303';S.finalMsg='기록 복구 완료. 상자 안 카드를 확인하라.'}
-const save=()=>{try{localStorage.setItem('lockbox-v1',JSON.stringify(S))}catch(e){}};
+// v2: 학급 기록 복구용. 예전 '사서 K' 설정(lockbox-v1)은 읽지 않는다.
+try{Object.assign(S,JSON.parse(localStorage.getItem('lockbox-v2')||'{}'))}catch(e){}
+try{localStorage.removeItem('lockbox-v1');localStorage.removeItem('lockbox-found')}catch(e){}
+const save=()=>{try{localStorage.setItem('lockbox-v2',JSON.stringify(S))}catch(e){}};
 const norm=s=>String(s).replace(/\s+/g,'').toLowerCase();
 
 /* sound */
@@ -252,7 +253,7 @@ const openBox=id=>$(id).querySelector('svg').classList.add('open');
 const closeBox=id=>$(id).querySelector('svg').classList.remove('open');
 
 /* menu + routing */
-const SCR=[['intro','도입 영상','수업 시작 때 전자칠판에 띄우기'],['dial','다이얼 자물쇠','숫자 칸을 굴려 상자 열기'],['safe','금고 다이얼','돌려서 숫자 3개 맞추기'],['pattern','패턴 잠금','점을 이어 그리는 잠금'],['scan','지문 인증','3초 꾹 눌러 시작하기'],['light','손전등','어둠 속 숨은 글씨'],['morse','모스부호','깜빡이는 신호 해독'],['timer','카운트다운','남은 시간과 힌트 쿠폰'],['quiet','조용히 미션','1분 침묵 챌린지'],['journal','K의 일지','읽어야 넘어가는 이야기'],['inv','단서 인벤토리','모은 글자 카드'],['final','최종 해제','눈 내리는 마지막 문']];
+const SCR=[['intro','도입 영상','1차시 시작 때 전자칠판에 띄우기'],['dial','복구 단말기','2차시 모둠 태블릿 화면 · 5월 연도, 9월 3461, 마지막 0303'],['final','최종 해제','조각 문장 → 0303, 결말 영상'],['timer','카운트다운','40분과 힌트 쿠폰'],['journal','복구 기록 (3월)','3월 첫 쪽지를 태블릿으로 (예비)'],['inv','예비 글자 카드','조각을 잃어버렸을 때 (예비)'],['safe','금고 다이얼','예비 연출'],['pattern','패턴 잠금','예비 연출'],['scan','지문 인증','예비 연출'],['light','손전등','예비 연출'],['morse','모스부호','예비 연출'],['quiet','조용히 미션','1분 침묵 (예비)']];
 $('menuList').innerHTML=SCR.map(s=>`<button data-go="${s[0]}"><b>${s[1]}</b><small>${s[2]}</small></button>`).join('');
 $('menuList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.replace('#'+b.dataset.go)});
 $('back').addEventListener('click',()=>{location.hash='menu'});
@@ -264,7 +265,8 @@ window.addEventListener('hashchange',route);
 let dv=[];
 function drawWheels(){$('wheels').innerHTML=dv.map((d,i)=>`<div class="wheel"><button data-i="${i}" data-d="1" aria-label="올리기">▲</button><div class="digit">${d}</div><button data-i="${i}" data-d="-1" aria-label="내리기">▼</button></div>`).join('')}
 $('wheels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;dv[i]=(dv[i]+(+b.dataset.d)+10)%10;tick();drawWheels()});
-$('dialGo').addEventListener('click',()=>{if(dv.join('')===String(S.dial).replace(/\D/g,'')){success();openBox('dialBox');say('dialMsg',S.okDial,'ok')}else{fail($('wheels'));say('dialMsg','딸깍… 열리지 않는다.','bad')}});
+const dialCodes=()=>{const t=String(S.dial);if(!t.includes('=')){const c=t.replace(/\D/g,'');return c?[{c,m:S.okDial}]:[]}const out=[];let cur=null;for(const l of t.split('\n')){const m=l.match(/^\s*(#?)\s*(\d+)\s*=(.*)$/);if(m){cur=m[1]?null:{c:m[2],m:m[3].trim()};if(cur)out.push(cur)}else if(cur&&!/^\s*#/.test(l))cur.m+='\n'+l}return out};
+$('dialGo').addEventListener('click',()=>{if(dv.join('')===String(S.finalCode).replace(/\D/g,'')){success();location.replace('#final');setTimeout(()=>{$('finIn').value=S.finalCode;$('finGo').click()},400);return}const hit=dialCodes().find(x=>x.c===dv.join(''));if(hit){success();openBox('dialBox');say('dialMsg',hit.m||S.okDial,'ok');setTimeout(()=>closeBox('dialBox'),6000)}else{fail($('wheels'));closeBox('dialBox');say('dialMsg','딸깍… 열리지 않는다.','bad')}});
 
 /* 2 safe */
 let rot=0,slots=[];
@@ -303,7 +305,7 @@ function typeOut(id,txt){const m=$(id);m.className='msg ok';m.textContent='';let
 {const dk=$('dark');const mv=e=>{const b=dk.getBoundingClientRect();dk.style.setProperty('--x',e.clientX-b.left+'px');dk.style.setProperty('--y',e.clientY-b.top+'px')};
 dk.addEventListener('pointermove',mv);dk.addEventListener('pointerdown',mv);
 dk.addEventListener('pointerleave',()=>{dk.style.setProperty('--x','-200px')});
-$('noise').textContent=Array.from({length:900},()=>'도서관책서가분류번호청구기호열쇠문일지사서K'[Math.floor(Math.random()*20)]).join('');}
+$('noise').textContent=Array.from({length:900},()=>'도서관책서가분류번호청구기호복구기록조각오류'[Math.floor(Math.random()*20)]).join('');}
 
 /* 6 morse */
 const MC={1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.',0:'-----'};
@@ -319,7 +321,7 @@ let left=0,run=null,coup=3;
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function drawClock(){$('clock').textContent=fmt(Math.max(0,left));$('clock').classList.toggle('warn',left<=60&&left>0);$('coupons').textContent='힌트 쿠폰 '+'■'.repeat(coup)+'□'.repeat(3-coup)}
 function resetTimer(){clearInterval(run);run=null;left=Math.round(parseFloat(S.minutes)*60)||2700;coup=3;$('tStart').textContent='시작';say('tMsg','');drawClock()}
-$('tStart').addEventListener('click',()=>{if(run){clearInterval(run);run=null;$('tStart').textContent='계속';return}$('tStart').textContent='일시정지';run=setInterval(()=>{left--;if(left<=60&&left>0&&left%10===0)tone(880,.15,'square',.12);if(left<=0){clearInterval(run);run=null;left=0;[0,400,800].forEach(t=>setTimeout(()=>tone(300,.35,'sawtooth',.2),t));say('tMsg','시간 종료! 모두 북적북적으로 모이세요.','bad')}drawClock()},1000)});
+$('tStart').addEventListener('click',()=>{if(run){clearInterval(run);run=null;$('tStart').textContent='계속';return}$('tStart').textContent='일시정지';run=setInterval(()=>{left--;if(left<=60&&left>0&&left%10===0)tone(880,.15,'square',.12);if(left<=0){clearInterval(run);run=null;left=0;[0,400,800].forEach(t=>setTimeout(()=>tone(300,.35,'sawtooth',.2),t));say('tMsg','시간 종료! 모두 대출대로 모이세요.','bad')}drawClock()},1000)});
 $('tHint').addEventListener('click',()=>{if(!coup){say('tMsg','쿠폰을 모두 썼어요','bad');return}coup--;left=Math.max(0,left-30);tone(500,.2,'triangle',.15);say('tMsg','힌트 쿠폰 사용! 선생님께 힌트를 받으세요.');drawClock()});
 $('tReset').addEventListener('click',resetTimer);
 
@@ -334,15 +336,15 @@ let pages=[],pi=0,pageObs=null;
 function parsePages(){pages=String(S.journal).split(/\n\s*---\s*\n/).map(t=>{const m=t.match(/^\s*정답\s*:\s*(.+)$/m);return{text:t.replace(/^\s*정답\s*:.*$/m,'').trim(),ans:m?m[1].split('|').map(norm):null}})}
 function drawPage(){const p=pages[pi];const el=$('page');el.classList.remove('turn');el.innerHTML='';const no=document.createElement('span');no.className='no';no.textContent=`${pi+1} / ${pages.length}`;el.append(no,document.createTextNode(p?p.text:''));$('ans').classList.remove('on');$('ansIn').value='';$('ansIn').hidden=!(p&&p.ans);$('ansGo').textContent=pi>=pages.length-1?(p&&p.ans?'확인':'끝'):'다음 장으로';say('jMsg','');
  if(pageObs)pageObs.disconnect();pageObs=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))$('ans').classList.add('on')});pageObs.observe($('pageEnd'))}
-$('ansGo').addEventListener('click',()=>{const p=pages[pi];if(p&&p.ans&&!p.ans.includes(norm($('ansIn').value))){fail($('ansIn'));say('jMsg','일지가 넘어가지 않는다. 다시 읽어 보라.','bad');return}
- if(pi>=pages.length-1){success();say('jMsg','일지의 마지막 장이다.','ok');return}
+$('ansGo').addEventListener('click',()=>{const p=pages[pi];if(p&&p.ans&&!p.ans.includes(norm($('ansIn').value))){fail($('ansIn'));say('jMsg','기록이 넘어가지 않는다. 다시 읽어 보라.','bad');return}
+ if(pi>=pages.length-1){success();say('jMsg','복구 기록 끝.','ok');return}
  tone(300,.25,'triangle',.12);$('page').classList.add('turn');setTimeout(()=>{pi++;drawPage();window.scrollTo(0,0)},650)});
 
 /* 10 inventory */
-let found=[];try{found=JSON.parse(localStorage.getItem('lockbox-found')||'[]')}catch(e){}
+let found=[];try{found=JSON.parse(localStorage.getItem('lockbox-found2')||'[]')}catch(e){}
 const invList=()=>String(S.inv).split('\n').map(l=>l.split('=')).filter(x=>x.length>1).map(x=>({k:norm(x[0]),v:x.slice(1).join('=').trim()}));
 function drawInv(){const L=invList();$('cards').innerHTML=L.map(c=>found.includes(c.k)?`<div class="card got">${c.v.replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';')}</div>`:'<div class="card">?</div>').join('')}
-$('invGo').addEventListener('click',()=>{const v=norm($('invIn').value),L=invList(),c=L.find(x=>x.k===v);if(!c){fail($('invIn'));say('invMsg','그런 단서는 없다','bad');return}if(found.includes(v)){say('invMsg','이미 모은 단서예요');return}found.push(v);try{localStorage.setItem('lockbox-found',JSON.stringify(found))}catch(e){}success();$('invIn').value='';drawInv();say('invMsg',found.length>=L.length?'모든 단서를 모았다! 순서대로 읽어 보라.':'새 단서 획득!','ok')});
+$('invGo').addEventListener('click',()=>{const v=norm($('invIn').value),L=invList(),c=L.find(x=>x.k===v);if(!c){fail($('invIn'));say('invMsg','그런 단서는 없다','bad');return}if(found.includes(v)){say('invMsg','이미 모은 단서예요');return}found.push(v);try{localStorage.setItem('lockbox-found2',JSON.stringify(found))}catch(e){}success();$('invIn').value='';drawInv();say('invMsg',found.length>=L.length?'모든 단서를 모았다! 순서대로 읽어 보라.':'새 단서 획득!','ok')});
 
 /* 11 final + snow */
 let snowRaf=0;
@@ -357,7 +359,7 @@ $('finGo').addEventListener('click',()=>{if(norm($('finIn').value)===norm(S.fina
 
 /* init per screen */
 const INIT={
- dial(){dv=Array(String(S.dial).replace(/\D/g,'').length||4).fill(0);drawWheels();closeBox('dialBox');say('dialMsg','')},
+ dial(){dv=Array(Math.max(0,...dialCodes().map(x=>x.c.length))||4).fill(0);drawWheels();closeBox('dialBox');say('dialMsg','')},
  safe(){rot=0;slots=[];closeBox('safeBox');say('safeMsg','');drawSafe()},
  pattern(){seq=[];drawPat();say('patMsg','점을 순서대로 이어 그리세요')},
  scan(){$('fp').classList.remove('done','go');$('fpProg').style.width='0';say('scanMsg','손가락을 지문 위에 3초간 대고 있으세요')},
@@ -376,7 +378,7 @@ $('setFields').innerHTML=FIELDS.map(f=>`<label>${f[1]}${f[2]?`<textarea id="f_${
 g.addEventListener('pointerdown',()=>{lp=setTimeout(open,1500)});['pointerup','pointerleave','pointercancel'].forEach(t=>g.addEventListener(t,()=>clearTimeout(lp)));
 g.addEventListener('click',()=>{if(!$('set').classList.contains('on'))say&&0});}
 $('setClose').addEventListener('click',()=>$('set').classList.remove('on'));
-$('setInvReset').addEventListener('click',()=>{found=[];try{localStorage.removeItem('lockbox-found')}catch(e){}$('setInvReset').textContent='비웠어요'});
+$('setInvReset').addEventListener('click',()=>{found=[];try{localStorage.removeItem('lockbox-found2')}catch(e){}$('setInvReset').textContent='비웠어요'});
 $('setForm').addEventListener('submit',e=>{e.preventDefault();FIELDS.forEach(f=>S[f[0]]=$('f_'+f[0]).value);save();$('set').classList.remove('on');route()});
 
 route();
