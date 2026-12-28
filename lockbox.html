@@ -121,6 +121,7 @@ table.mt{border-collapse:collapse;font-size:18px}
   <div class="wheels" id="wheels"></div>
   <button class="pri" id="dialGo">열기</button>
   <p class="msg" id="dialMsg"></p>
+  <a class="pri" href="#final" id="toFinal" style="display:inline-block;margin-top:28px;text-decoration:none;padding:14px 22px;border-radius:12px;font-size:20px">마지막 문: 복구 코드 입력 ▶</a>
 </div></section>
 
 <section class="scr" id="safe"><div class="stage">
@@ -192,7 +193,7 @@ table.mt{border-collapse:collapse;font-size:18px}
 <section class="scr" id="intro"><div class="stage"><h2>도입 영상</h2><p class="note">학교 기록 서버 오류 장면 (26초). 화면을 전자칠판에 띄우고 눌러 주세요.</p><button class="pri" id="introGo">▶ 재생</button></div></section>
 <section class="scr" id="final"><div class="stage">
   <div id="finBox"></div>
-  <div id="finAsk"><h2>마지막 문</h2><p class="note">지금까지 모은 단서로 만든 비밀번호</p><div class="codein"><input id="finIn" inputmode="numeric" maxlength="8" placeholder="____"><button class="pri" id="finGo">열기</button></div></div>
+  <div id="finAsk"><h2>마지막 문</h2><p class="note">조각 뒷면 글자를 이은 복구 코드를 타자로 입력</p><div class="codein"><input id="finIn" maxlength="30" autocomplete="off" placeholder="복구 코드" style="width:min(420px,80vw);letter-spacing:.05em"><button class="pri" id="finGo">열기</button></div></div>
   <div id="finDone" hidden><h2 class="finalbig">문이 열렸습니다</h2><p class="msg ok" id="finMsg"></p></div>
 </div></section>
 </main>
@@ -213,9 +214,9 @@ const D={
   light:'복구 코드는\n조각 뒷면에 있다',
   morse:'0303',morseTable:'예',okMorse:'신호 해독 성공.',
   minutes:'40',
-  inv:'600=복\n둥근테이블=구\n방음부스의책상위=드\n분리수거함=는\n북트럭둘째칸=삼\n3461=월\n강연대=삼',
+  inv:'600=나\n둥근테이블=아\n방음부스의책상위=고\n분리수거함=자\n북트럭둘째칸=하\n3461=는\n강연대=마',
   journal:'[복구 기록 · 첫 페이지]\n학교 기록 서버 오류로 우리 반의 기록이 지워지고 날짜가 3월 3일로 돌아갔다.\n\n3월 3일, 2026학년도 첫날.\n날짜의 두 숫자를 더해 백의 자리에 놓아라. 그 번호가 첫 번째 서가다.\n\n정답: 600|6|600서가|예술|4번서가|4\n---\n첫 서가 확인.\n진짜 도서관, 그 서가 끝 표지판 뒤를 봐라.',
-  finalCode:'0303',finalMsg:'기록 복구 완료. 날짜가 오늘로 돌아왔다.'
+  finalCode:'나아지고자하는마음',finalMsg:'기록 복구 완료. 날짜가 오늘로 돌아왔다.\n3월에 정한 목표, 지금 다시 확인할 것.'
 };
 const FIELDS=[
  ['dial','① 복구 단말기 다이얼 (한 줄에 하나: 숫자=열렸을 때 문구. 줄 맨 앞 #은 꺼 둔 줄. 5월 책을 고르면 #을 지우고 2019를 초판 연도로 바꾸세요)','t'],['okDial','① 문구가 없을 때 기본 문구','t'],
@@ -231,9 +232,9 @@ const FIELDS=[
 ];
 let S={...D};
 // v2: 학급 기록 복구용. 예전 '사서 K' 설정(lockbox-v1)은 읽지 않는다.
-try{Object.assign(S,JSON.parse(localStorage.getItem('lockbox-v2')||'{}'))}catch(e){}
-try{localStorage.removeItem('lockbox-v1');localStorage.removeItem('lockbox-found')}catch(e){}
-const save=()=>{try{localStorage.setItem('lockbox-v2',JSON.stringify(S))}catch(e){}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('lockbox-v3')||'{}'))}catch(e){}
+try{localStorage.removeItem('lockbox-v1');localStorage.removeItem('lockbox-v2');localStorage.removeItem('lockbox-found');localStorage.removeItem('lockbox-found2')}catch(e){}
+const save=()=>{try{localStorage.setItem('lockbox-v3',JSON.stringify(S))}catch(e){}};
 const norm=s=>String(s).replace(/\s+/g,'').toLowerCase();
 
 /* sound */
@@ -266,7 +267,7 @@ let dv=[];
 function drawWheels(){$('wheels').innerHTML=dv.map((d,i)=>`<div class="wheel"><button data-i="${i}" data-d="1" aria-label="올리기">▲</button><div class="digit">${d}</div><button data-i="${i}" data-d="-1" aria-label="내리기">▼</button></div>`).join('')}
 $('wheels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;dv[i]=(dv[i]+(+b.dataset.d)+10)%10;tick();drawWheels()});
 const dialCodes=()=>{const t=String(S.dial);if(!t.includes('=')){const c=t.replace(/\D/g,'');return c?[{c,m:S.okDial}]:[]}const out=[];let cur=null;for(const l of t.split('\n')){const m=l.match(/^\s*(#?)\s*(\d+)\s*=(.*)$/);if(m){cur=m[1]?null:{c:m[2],m:m[3].trim()};if(cur)out.push(cur)}else if(cur&&!/^\s*#/.test(l))cur.m+='\n'+l}return out};
-$('dialGo').addEventListener('click',()=>{if(dv.join('')===String(S.finalCode).replace(/\D/g,'')){success();location.replace('#final');setTimeout(()=>{$('finIn').value=S.finalCode;$('finGo').click()},400);return}const hit=dialCodes().find(x=>x.c===dv.join(''));if(hit){success();openBox('dialBox');say('dialMsg',hit.m||S.okDial,'ok');setTimeout(()=>closeBox('dialBox'),6000)}else{fail($('wheels'));closeBox('dialBox');say('dialMsg','딸깍… 열리지 않는다.','bad')}});
+$('dialGo').addEventListener('click',()=>{const fc=String(S.finalCode).replace(/\D/g,'');if(fc&&dv.join('')===fc){success();location.replace('#final');setTimeout(()=>{$('finIn').value=S.finalCode;$('finGo').click()},400);return}const hit=dialCodes().find(x=>x.c===dv.join(''));if(hit){success();openBox('dialBox');say('dialMsg',hit.m||S.okDial,'ok');setTimeout(()=>closeBox('dialBox'),6000)}else{fail($('wheels'));closeBox('dialBox');say('dialMsg','딸깍… 열리지 않는다.','bad')}});
 
 /* 2 safe */
 let rot=0,slots=[];
@@ -341,10 +342,10 @@ $('ansGo').addEventListener('click',()=>{const p=pages[pi];if(p&&p.ans&&!p.ans.i
  tone(300,.25,'triangle',.12);$('page').classList.add('turn');setTimeout(()=>{pi++;drawPage();window.scrollTo(0,0)},650)});
 
 /* 10 inventory */
-let found=[];try{found=JSON.parse(localStorage.getItem('lockbox-found2')||'[]')}catch(e){}
+let found=[];try{found=JSON.parse(localStorage.getItem('lockbox-found3')||'[]')}catch(e){}
 const invList=()=>String(S.inv).split('\n').map(l=>l.split('=')).filter(x=>x.length>1).map(x=>({k:norm(x[0]),v:x.slice(1).join('=').trim()}));
 function drawInv(){const L=invList();$('cards').innerHTML=L.map(c=>found.includes(c.k)?`<div class="card got">${c.v.replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';')}</div>`:'<div class="card">?</div>').join('')}
-$('invGo').addEventListener('click',()=>{const v=norm($('invIn').value),L=invList(),c=L.find(x=>x.k===v);if(!c){fail($('invIn'));say('invMsg','그런 단서는 없다','bad');return}if(found.includes(v)){say('invMsg','이미 모은 단서예요');return}found.push(v);try{localStorage.setItem('lockbox-found2',JSON.stringify(found))}catch(e){}success();$('invIn').value='';drawInv();say('invMsg',found.length>=L.length?'모든 단서를 모았다! 순서대로 읽어 보라.':'새 단서 획득!','ok')});
+$('invGo').addEventListener('click',()=>{const v=norm($('invIn').value),L=invList(),c=L.find(x=>x.k===v);if(!c){fail($('invIn'));say('invMsg','그런 단서는 없다','bad');return}if(found.includes(v)){say('invMsg','이미 모은 단서예요');return}found.push(v);try{localStorage.setItem('lockbox-found3',JSON.stringify(found))}catch(e){}success();$('invIn').value='';drawInv();say('invMsg',found.length>=L.length?'모든 단서를 모았다! 순서대로 읽어 보라.':'새 단서 획득!','ok')});
 
 /* 11 final + snow */
 let snowRaf=0;
@@ -378,7 +379,7 @@ $('setFields').innerHTML=FIELDS.map(f=>`<label>${f[1]}${f[2]?`<textarea id="f_${
 g.addEventListener('pointerdown',()=>{lp=setTimeout(open,1500)});['pointerup','pointerleave','pointercancel'].forEach(t=>g.addEventListener(t,()=>clearTimeout(lp)));
 g.addEventListener('click',()=>{if(!$('set').classList.contains('on'))say&&0});}
 $('setClose').addEventListener('click',()=>$('set').classList.remove('on'));
-$('setInvReset').addEventListener('click',()=>{found=[];try{localStorage.removeItem('lockbox-found2')}catch(e){}$('setInvReset').textContent='비웠어요'});
+$('setInvReset').addEventListener('click',()=>{found=[];try{localStorage.removeItem('lockbox-found3')}catch(e){}$('setInvReset').textContent='비웠어요'});
 $('setForm').addEventListener('submit',e=>{e.preventDefault();FIELDS.forEach(f=>S[f[0]]=$('f_'+f[0]).value);save();$('set').classList.remove('on');route()});
 
 route();
