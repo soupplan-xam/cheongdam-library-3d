@@ -207,7 +207,7 @@ table.mt{border-collapse:collapse;font-size:18px}
 {
 const $=id=>document.getElementById(id);
 const D={
-  dial:'3461=9월 기록 복구.\n9월 조각: 창가 바 테이블 밑 봉투\n#2019=5월 기록 복구.\n5월 조각: 노란 소파 밑 봉투',okDial:'철컥! 열렸다.',
+  dial:'3461=9월 기록 복구.\n9월 조각: 창가 바 테이블 밑 봉투\n2021=5월 기록 복구.\n5월 조각: 노란 소파 밑 봉투',okDial:'철컥! 열렸다.',
   safe:'9-3-4',okSafe:'금고가 열렸다.\n안에 든 카드를 확인하라.',
   pattern:'1-5-9',okPattern:'잠금 해제. 선생님께 이 화면을 보여 주세요.',
   scanMsg:'복구 단말기 인증 완료.\n시스템 날짜: 2026-03-03 (오류)',
@@ -232,9 +232,9 @@ const FIELDS=[
 ];
 let S={...D};
 // v2: 학급 기록 복구용. 예전 '사서 K' 설정(lockbox-v1)은 읽지 않는다.
-try{Object.assign(S,JSON.parse(localStorage.getItem('lockbox-v3')||'{}'))}catch(e){}
-try{localStorage.removeItem('lockbox-v1');localStorage.removeItem('lockbox-v2');localStorage.removeItem('lockbox-found');localStorage.removeItem('lockbox-found2')}catch(e){}
-const save=()=>{try{localStorage.setItem('lockbox-v3',JSON.stringify(S))}catch(e){}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('lockbox-v4')||'{}'))}catch(e){}
+try{localStorage.removeItem('lockbox-v1');localStorage.removeItem('lockbox-v2');localStorage.removeItem('lockbox-v3');localStorage.removeItem('lockbox-found');localStorage.removeItem('lockbox-found2')}catch(e){}
+const save=()=>{try{localStorage.setItem('lockbox-v4',JSON.stringify(S))}catch(e){}};
 const norm=s=>String(s).replace(/\s+/g,'').toLowerCase();
 
 /* sound */
