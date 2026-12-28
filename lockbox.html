@@ -193,7 +193,7 @@ table.mt{border-collapse:collapse;font-size:18px}
 <section class="scr" id="intro"><div class="stage"><h2>도입 영상</h2><p class="note">학교 기록 서버 오류 장면 (26초). 화면을 전자칠판에 띄우고 눌러 주세요.</p><button class="pri" id="introGo">▶ 재생</button></div></section>
 <section class="scr" id="final"><div class="stage">
   <div id="finBox"></div>
-  <div id="finAsk"><h2>마지막 문</h2><p class="note">조각 뒷면 글자를 이은 복구 코드를 타자로 입력</p><div class="codein"><input id="finIn" maxlength="30" autocomplete="off" placeholder="복구 코드" style="width:min(420px,80vw);letter-spacing:.05em"><button class="pri" id="finGo">열기</button></div></div>
+  <div id="finAsk"><h2>마지막 문</h2><p class="note">조각 뒷면 글자를 이은 복구 코드를 타자로 입력</p><div class="codein"><input id="finIn" maxlength="30" autocomplete="off" placeholder="복구 코드" style="width:min(420px,80vw);letter-spacing:.05em"><button class="pri" id="finGo">열기</button></div><a href="#dial" id="toDial" style="display:inline-block;margin-top:18px;color:var(--ink);opacity:.75">← 복구 단말기로</a></div>
   <div id="finDone" hidden><h2 class="finalbig">문이 열렸습니다</h2><p class="msg ok" id="finMsg"></p></div>
 </div></section>
 </main>
@@ -212,7 +212,7 @@ const D={
   pattern:'1-5-9',okPattern:'잠금 해제. 선생님께 이 화면을 보여 주세요.',
   scanMsg:'복구 단말기 인증 완료.\n시스템 날짜: 2026-03-03 (오류)',
   light:'복구 코드는\n조각 뒷면에 있다',
-  morse:'0303',morseTable:'예',okMorse:'신호 해독 성공.',
+  morse:'2026',morseTable:'예',okMorse:'신호 해독 성공.',
   minutes:'40',
   inv:'600=나\n둥근테이블=아\n방음부스의책상위=고\n분리수거함=자\n북트럭둘째칸=하\n3461=는\n강연대=마',
   journal:'[복구 기록 · 첫 페이지]\n학교 기록 서버 오류로 우리 반의 기록이 지워지고 날짜가 3월 3일로 돌아갔다.\n\n3월 3일, 2026학년도 첫날.\n날짜의 두 숫자를 더해 백의 자리에 놓아라. 그 번호가 첫 번째 서가다.\n\n정답: 600|6|600서가|예술|4번서가|4\n---\n첫 서가 확인.\n진짜 도서관, 그 서가 끝 표지판 뒤를 봐라.',
