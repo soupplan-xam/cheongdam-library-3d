@@ -1,0 +1,7 @@
+:root{--bg:#0e1f1b;--ink:#f3ead7;--mut:#b8b09c;--br:#d9a441;--ok:#86d494}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",sans-serif;word-break:keep-all;overflow:hidden}
+.wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;position:relative}
+.bh{font-family:"Black Han Sans",sans-serif;font-weight:400}
+.replay{position:fixed;right:14px;bottom:14px;background:#17322b;color:var(--mut);border:0;border-radius:10px;padding:8px 14px;font:14px "Noto Sans KR";z-index:9}
+.lesson{font-size:clamp(18px,3vw,24px);margin-top:18px;opacity:0;animation:fade 1s forwards}
+@keyframes fade{to{opacity:1}}

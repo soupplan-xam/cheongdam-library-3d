@@ -1,0 +1,25 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>시안 B</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel=stylesheet><link rel=stylesheet href=common.css>
+<style>
+.row{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(4px,1vw,10px);width:min(900px,96vw)}
+.pc{aspect-ratio:63/88;background:#f6efdc;color:#1b2333;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6% 0 10%;transform:translateY(-120vh) rotate(var(--r));box-shadow:0 8px 20px #0007}
+.pc small{font-size:clamp(9px,1.5vw,13px);font-weight:700;color:#6b7280}
+.pc b{font-size:clamp(26px,6vw,64px);font-weight:900;line-height:1}
+.pc.in{animation:drop .55s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes drop{to{transform:none}}
+.pc.lit{background:var(--br);transition:background .3s}
+.ttl{font-size:clamp(48px,10vw,100px);color:var(--br);margin-top:36px;opacity:0;transform:scale(.7)}
+.ttl.on{animation:pop .6s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+canvas{position:fixed;inset:0;pointer-events:none}
+</style>
+<div class=wrap><div class=row id=row></div><div class="ttl bh" id=ttl>기록 복구 완료!</div><p class=lesson style="animation-delay:5.8s">3월에 정한 목표, 지금 다시 확인할 것.</p></div>
+<canvas id=cv></canvas><button class=replay onclick=location.reload()>다시 보기</button>
+<script>
+const M=[['3월','나'],['4월','아'],['5월','지'],['6월','고'],['7월','자'],['8월','하'],['9월','는'],['10월','마'],['11월','음']];
+const row=document.getElementById('row');M.forEach(([m,l],i)=>{const d=document.createElement('div');d.className='pc';d.style.setProperty('--r',(Math.random()*40-20)+'deg');d.innerHTML=`<small>${m}</small><b>${l}</b>`;row.append(d);setTimeout(()=>d.classList.add('in'),300+i*220);setTimeout(()=>d.classList.add('lit'),2700+i*200)});
+setTimeout(()=>{document.getElementById('ttl').classList.add('on');confetti()},4700);
+function confetti(){const c=document.getElementById('cv'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const C=['#d9a441','#86d494','#e4572e','#f3ead7','#4f8cff'];
+const P=Array.from({length:180},()=>({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,s:4+Math.random()*6,c:C[Math.floor(Math.random()*5)],r:Math.random()*6}));
+(function f(){x.clearRect(0,0,c.width,c.height);let alive=0;P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.1;if(p.y<c.height+20)alive++;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(alive)requestAnimationFrame(f)})()}
+</script></html>

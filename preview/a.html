@@ -1,0 +1,27 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>시안 A</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel=stylesheet><link rel=stylesheet href=common.css>
+<style>
+body{background:#07110e}
+.term{width:min(640px,92vw);text-align:left;font:clamp(14px,2.2vw,18px)/1.7 "JetBrains Mono","Noto Sans KR",monospace;color:#9fe0a8}
+.term div{opacity:0}
+.bar{height:16px;border:2px solid #9fe0a8;border-radius:4px;margin:16px 0 6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#9fe0a8}
+.pct{font:700 18px "JetBrains Mono";color:#9fe0a8;text-align:right}
+.big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#07110e;opacity:0;pointer-events:none}
+.big.on{animation:fade .6s forwards}
+.stamp{font-size:clamp(56px,11vw,110px);color:var(--ok);border:8px solid var(--ok);padding:6px 28px;border-radius:14px;transform:rotate(-6deg) scale(2.4);opacity:0}
+.big.on .stamp{animation:stamp .45s .3s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes stamp{to{transform:rotate(-6deg) scale(1);opacity:1}}
+.date{font:700 clamp(28px,5vw,44px) "JetBrains Mono";margin-top:30px;color:var(--ink)}
+.date s{color:#e0483e;text-decoration-thickness:4px;margin-right:16px;opacity:.8}
+</style>
+<div class=wrap><div class=term id=t></div>
+<div class=big id=big><div class="stamp bh">복구 완료</div><div class=date><s>2026.03.03</s><span id=today></span></div><p class=lesson style="animation-delay:1.4s">3월에 정한 목표, 지금 다시 확인할 것.</p></div></div>
+<button class=replay onclick=location.reload()>다시 보기</button>
+<script>
+const L=['> 복구 코드 확인 … 일치','> 3월 새 학기 첫날 ......... 복구','> 4월 중간고사 ............. 복구','> 5월 체육대회 ............. 복구','> 6월 학력평가 ............. 복구','> 7월 방학식 ............... 복구','> 8월 개학날 ............... 복구','> 9월 진로 시간 ............ 복구','> 10월 축제 ................ 복구','> 11월 선배 응원 ........... 복구','> 시스템 날짜 되돌리는 중 …'];
+const t=document.getElementById('t');L.forEach(x=>{const d=document.createElement('div');d.textContent=x;t.append(d)});
+t.insertAdjacentHTML('beforeend','<div class=bar><i id=bi></i></div><div class=pct id=pc>0%</div>');
+const n=new Date();document.getElementById('today').textContent=n.getFullYear()+'.'+String(n.getMonth()+1).padStart(2,'0')+'.'+String(n.getDate()).padStart(2,'0');
+[...t.children].slice(0,L.length).forEach((d,i)=>setTimeout(()=>d.style.opacity=1,250*i));
+let p=0;const st=setInterval(()=>{p=Math.min(100,p+2);document.getElementById('bi').style.width=p+'%';document.getElementById('pc').textContent=p+'%';if(p>=100){clearInterval(st);setTimeout(()=>document.getElementById('big').classList.add('on'),500)}},55);
+</script></html>
