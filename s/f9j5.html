@@ -10,6 +10,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0e1f1b;--bg2:#17322b;--line:#2c4d43;--ink:#f3ead7;--mut:#b8b09c;--br:#d9a441;--red:#e0483e;--ok:#86d494;--paper:#efe3c6}
 *{box-sizing:border-box;min-width:0}
+html,button,a,input{touch-action:manipulation}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans KR",sans-serif;overflow-x:clip;min-height:100vh;-webkit-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:text;user-select:text}
@@ -129,7 +130,7 @@ body.kiosk header h1{font-size:19px}
 <main>
 <section class="scr" id="menu">
   <div class="hero">
-    <div><h2>학급 기록 복구 · 태블릿</h2><p>2차시에는 모둠마다 태블릿 1대에 '복구 단말기'를 띄워 들고 다녀요. 주소 끝에 #dial을 붙여 열면 바로 그 화면이에요. 따로 입력할 설정은 없어요.</p><p>복구 단말기 하나로 5월 연도와 9월 3461을 넣고, 아래 '마지막 문' 버튼에서 복구 코드 '나아지고자하는마음'을 타자로 쳐요. 맞으면 완료 화면이 나와요. 선생님은 화면 맨 위 제목을 3초간 길게 누르면 이 목록으로 돌아와요.</p></div>
+    <div><h2>학급 기록 복구 · 태블릿</h2><p>선생님용 화면이에요. 1차시 도입 영상은 아래 '도입 영상'에서 틀어요. 2차시에는 학생들이 도서관 곳곳의 기록 QR을 태블릿으로 찍어서 풀어요.</p></div>
     <div class="boxwrap" id="heroBox"></div>
   </div>
   <div class="menu" id="menuList"></div>
@@ -226,18 +227,7 @@ body.kiosk header h1{font-size:19px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const D={
-  dial:'3461=9월 기록 복구.\n9월 조각: 창가 바 테이블 밑 봉투\n2021=5월 기록 복구.\n5월 조각: 노란 소파 밑 봉투',okDial:'철컥! 열렸다.',
-  safe:'9-3-4',okSafe:'금고가 열렸다.\n안에 든 카드를 확인하라.',
-  pattern:'1-5-9',okPattern:'잠금 해제. 선생님께 이 화면을 보여 주세요.',
-  scanMsg:'복구 단말기 인증 완료.\n시스템 날짜: 2026-03-03 (오류)',
-  light:'복구 코드는\n조각 뒷면에 있다',
-  morse:'2026',morseTable:'예',okMorse:'신호 해독 성공.',
-  minutes:'40',
-  inv:'600=나\n둥근테이블=아\n방음부스의책상위=고\n분리수거함=자\n북트럭둘째칸=하\n3461=는\n강연대=마',
-  journal:'[복구 기록 · 첫 페이지]\n학교 기록 서버 오류로 우리 반의 기록이 지워지고 날짜가 3월 3일로 돌아갔다.\n\n3월 3일, 2026학년도 첫날.\n날짜의 두 숫자를 더해 백의 자리에 놓아라. 그 번호가 첫 번째 서가다.\n\n정답: 600|6|600서가|예술|4번서가|4\n---\n첫 서가 확인.\n진짜 도서관, 그 서가 끝 표지판 뒤를 봐라.',
-  finalCode:'나아지고자하는마음',finalMsg:'기록 복구 완료. 날짜가 오늘로 돌아왔다.\n3월에 정한 목표, 지금 다시 확인할 것.'
-};
+const D={dial:'',okDial:'',safe:'',okSafe:'',pattern:'',okPattern:'',scanMsg:'',light:'',morse:'',morseTable:'예',okMorse:'',minutes:'40',inv:'',journal:'',finalCode:'',finalMsg:''};
 const FIELDS=[
  ['dial','① 복구 단말기 다이얼 (한 줄에 하나: 숫자=열렸을 때 문구. 줄 맨 앞 #은 꺼 둔 줄. 5월 책을 고르면 #을 지우고 2019를 초판 연도로 바꾸세요)','t'],['okDial','① 문구가 없을 때 기본 문구','t'],
  ['safe','② 금고 다이얼 번호 (0~39 숫자 3개, 하이픈으로)'],['okSafe','② 열렸을 때 문구','t'],
@@ -274,7 +264,7 @@ const openBox=id=>$(id).querySelector('svg').classList.add('open');
 const closeBox=id=>$(id).querySelector('svg').classList.remove('open');
 
 /* menu + routing */
-const SCR=[['intro','도입 영상','1차시 시작 때 전자칠판에 띄우기'],['dial','복구 단말기','2차시 모둠 태블릿 화면 · 5월 연도, 9월 3461, 마지막 문'],['final','최종 해제','나아지고자하는마음 → 완료 화면'],['timer','카운트다운','40분과 힌트 쿠폰'],['journal','복구 기록 (3월)','3월 첫 쪽지를 태블릿으로 (예비)'],['inv','예비 글자 카드','조각을 잃어버렸을 때 (예비)'],['safe','금고 다이얼','예비 연출'],['pattern','패턴 잠금','예비 연출'],['scan','지문 인증','예비 연출'],['light','손전등','예비 연출'],['morse','모스부호','예비 연출'],['quiet','조용히 미션','1분 침묵 (예비)']];
+const SCR=[['intro','도입 영상','1차시 시작 때 전자칠판에 띄우기'],['dial','복구 단말기','예비 숫자 다이얼'],['final','최종 해제','복구 코드 → 완료 화면'],['timer','카운트다운','40분과 힌트 쿠폰'],['journal','복구 기록 (3월)','3월 첫 쪽지를 태블릿으로 (예비)'],['inv','예비 글자 카드','조각을 잃어버렸을 때 (예비)'],['safe','금고 다이얼','예비 연출'],['pattern','패턴 잠금','예비 연출'],['scan','지문 인증','예비 연출'],['light','손전등','예비 연출'],['morse','모스부호','예비 연출'],['quiet','조용히 미션','1분 침묵 (예비)']];
 $('menuList').innerHTML=SCR.map(s=>`<button data-go="${s[0]}"><b>${s[1]}</b><small>${s[2]}</small></button>`).join('');
 $('menuList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.replace('#'+b.dataset.go)});
 $('back').addEventListener('click',()=>{location.hash='menu'});
