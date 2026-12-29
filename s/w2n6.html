@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>기록 지점</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1f1b;--bg2:#17322b;--line:#2c4d43;--ink:#f3ead7;--mut:#b8b09c;--br:#d9a441;--red:#e0483e;--ok:#86d494;--paper:#f6efdc}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 "Noto Sans KR",sans-serif;word-break:keep-all;display:flex;flex-direction:column;min-height:100vh;-webkit-user-select:none;user-select:none}
+header{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#0a1714;font-size:15px;color:var(--mut)}
+header svg{flex:none}
+header b{color:var(--ink);font-weight:700}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px 40px;text-align:center}
+.mon{font-family:"Black Han Sans",sans-serif;font-size:56px;line-height:1;color:var(--br);letter-spacing:.02em}
+.lab{font-size:14px;color:var(--mut);letter-spacing:.2em;margin:10px 0 26px}
+.q{font-size:22px;font-weight:700;max-width:22em;margin:0 0 20px}
+form{display:flex;gap:10px;width:100%;max-width:460px}
+input{flex:1;min-width:0;font:700 24px "Noto Sans KR",sans-serif;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:#0a1714;color:var(--ink);text-align:center;-webkit-user-select:text;user-select:text}
+input:focus{outline:none;border-color:var(--br)}
+button{font:700 20px "Noto Sans KR",sans-serif;border:0;border-radius:14px;padding:0 22px;background:var(--br);color:#1d1407;min-height:58px;cursor:pointer}
+.msg{min-height:28px;margin-top:14px;font-size:16px;color:var(--red)}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.card{display:none;width:min(300px,80vw);aspect-ratio:63/88;border-radius:18px;background:var(--paper);color:#1b2333;box-shadow:0 18px 50px #0008;overflow:hidden;flex-direction:column;align-items:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.card .bar{width:100%;background:#1b2333;color:var(--paper);font-size:14px;font-weight:700;padding:9px 14px;display:flex;justify-content:space-between}
+.card .ic{width:46%;margin-top:7%}
+.card .ev{font-size:22px;font-weight:900;margin-top:4px}
+.card .let{font-size:118px;font-weight:900;line-height:1.05;margin-top:auto;margin-bottom:8%;font-family:"Noto Sans KR",sans-serif}
+@keyframes pop{from{transform:scale(.6) rotateY(80deg);opacity:0}to{transform:none;opacity:1}}
+.after{display:none;margin-top:22px;font-size:17px;color:var(--mut)}
+.after b{color:var(--ink)}
+.done .ask{display:none}.done .card,.done .after{display:flex}.done .after{display:block}
+.fin{display:none;max-width:24em}
+.fin h2{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:44px;color:var(--ok);margin:0 0 18px;line-height:1.1}
+.fin p{font-size:20px;margin:0 0 10px}
+.donef .ask{display:none}.donef .fin{display:block}
+</style>
+</head>
+<body>
+<header><svg viewBox="0 0 40 40" width="26" height="26"><circle cx="20" cy="20" r="16" fill="none" stroke="#f3ead7" stroke-width="3"/><path d="M20 10 V20 L14 24" stroke="#f3ead7" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6.5 11 A16 16 0 0 1 14 5" stroke="#e4572e" stroke-width="3" fill="none"/><path d="M4.5 5 L6 11.5 L12 10.5" stroke="#e4572e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>학급 기록 복구</b> · 기록 지점</span></header>
+<main id="m">
+ <div class="ask">
+  <div class="mon" id="mon"></div>
+  <div class="lab">잠긴 기록</div>
+  <p class="q" id="q"></p>
+  <form id="f" autocomplete="off"><input id="a" enterkeyhint="done" autocapitalize="off" spellcheck="false" aria-label="답"><button>확인</button></form>
+  <div class="msg" id="msg" aria-live="polite"></div>
+ </div>
+ <div class="card" id="card"><div class="bar"><span id="cm"></span><span>복구된 조각</span></div><svg class="ic" viewBox="0 0 120 105" id="ic"></svg><div class="ev" id="ev"></div><div class="let" id="let"></div></div>
+ <p class="after" id="aft"></p>
+ <div class="fin"><h2>기록 복구 완료</h2><p>날짜가 오늘로 돌아왔다.</p><p>3월에 정한 목표, 지금 다시 확인할 것.</p></div>
+</main>
+<script>
+const D={"mon": "6월", "q": "대출 카드 뒷면 글자를 순서대로 이어 읽으면?", "h": ["1b38b3ae3ff581edd53c54120e47e64aa1db932289f79489575798b7eca45b4d"], "x": {"1b38b3ae3ff581edd53c54120e47e64aa1db932289f79489575798b7eca45b4d": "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"}},SALT='cdlib-',$=i=>document.getElementById(i);
+const norm=s=>s.toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎ]/g,'');
+const sha=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+const day=new Date().toISOString().slice(0,10);
+$('mon').textContent=D.mon;$('q').textContent=D.q;
+async function open_(ans,h){
+ if(D.fin){$('m').classList.add('donef');return}
+ const b=Uint8Array.from(atob(D.x[h]),c=>c.charCodeAt(0)),k=await sha(SALT+norm(ans+'#k'));
+ const o=JSON.parse(new TextDecoder().decode(b.map((x,i)=>x^k[i%32])));
+ $('cm').textContent=D.mon;$('ic').innerHTML=o.ic;$('ev').textContent=o.ev;$('let').textContent=o.l;
+ $('aft').innerHTML='복구 노트의 <b>'+D.mon+'</b> 칸에 글자를 적어라.';
+ $('m').classList.add('done');
+}
+let wrong=0,busy=false;
+$('f').onsubmit=async e=>{e.preventDefault();if(busy)return;const v=$('a').value;if(!norm(v))return;
+ const h=hex(await sha(SALT+norm(v)));
+ if(D.h.includes(h)){$('a').blur();open_(v,h);return}
+ wrong++;$('msg').textContent='기록이 열리지 않는다.';const f=$('f');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');
+ if(wrong>=3){busy=true;let t=5;const tick=()=>{if(t<=0){busy=false;$('msg').textContent='';return}$('msg').textContent=t+'초 뒤 다시 입력';t--;setTimeout(tick,1000)};tick()}
+};
+</script>
+</body>
+</html>

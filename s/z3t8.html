@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>기록 지점</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1f1b;--bg2:#17322b;--line:#2c4d43;--ink:#f3ead7;--mut:#b8b09c;--br:#d9a441;--red:#e0483e;--ok:#86d494;--paper:#f6efdc}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 "Noto Sans KR",sans-serif;word-break:keep-all;display:flex;flex-direction:column;min-height:100vh;-webkit-user-select:none;user-select:none}
+header{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#0a1714;font-size:15px;color:var(--mut)}
+header svg{flex:none}
+header b{color:var(--ink);font-weight:700}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px 40px;text-align:center}
+.mon{font-family:"Black Han Sans",sans-serif;font-size:56px;line-height:1;color:var(--br);letter-spacing:.02em}
+.lab{font-size:14px;color:var(--mut);letter-spacing:.2em;margin:10px 0 26px}
+.q{font-size:22px;font-weight:700;max-width:22em;margin:0 0 20px}
+form{display:flex;gap:10px;width:100%;max-width:460px}
+input{flex:1;min-width:0;font:700 24px "Noto Sans KR",sans-serif;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:#0a1714;color:var(--ink);text-align:center;-webkit-user-select:text;user-select:text}
+input:focus{outline:none;border-color:var(--br)}
+button{font:700 20px "Noto Sans KR",sans-serif;border:0;border-radius:14px;padding:0 22px;background:var(--br);color:#1d1407;min-height:58px;cursor:pointer}
+.msg{min-height:28px;margin-top:14px;font-size:16px;color:var(--red)}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.card{display:none;width:min(300px,80vw);aspect-ratio:63/88;border-radius:18px;background:var(--paper);color:#1b2333;box-shadow:0 18px 50px #0008;overflow:hidden;flex-direction:column;align-items:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.card .bar{width:100%;background:#1b2333;color:var(--paper);font-size:14px;font-weight:700;padding:9px 14px;display:flex;justify-content:space-between}
+.card .ic{width:46%;margin-top:7%}
+.card .ev{font-size:22px;font-weight:900;margin-top:4px}
+.card .let{font-size:118px;font-weight:900;line-height:1.05;margin-top:auto;margin-bottom:8%;font-family:"Noto Sans KR",sans-serif}
+@keyframes pop{from{transform:scale(.6) rotateY(80deg);opacity:0}to{transform:none;opacity:1}}
+.after{display:none;margin-top:22px;font-size:17px;color:var(--mut)}
+.after b{color:var(--ink)}
+.done .ask{display:none}.done .card,.done .after{display:flex}.done .after{display:block}
+.fin{display:none;max-width:24em}
+.fin h2{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:44px;color:var(--ok);margin:0 0 18px;line-height:1.1}
+.fin p{font-size:20px;margin:0 0 10px}
+.donef .ask{display:none}.donef .fin{display:block}
+</style>
+</head>
+<body>
+<header><svg viewBox="0 0 40 40" width="26" height="26"><circle cx="20" cy="20" r="16" fill="none" stroke="#f3ead7" stroke-width="3"/><path d="M20 10 V20 L14 24" stroke="#f3ead7" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6.5 11 A16 16 0 0 1 14 5" stroke="#e4572e" stroke-width="3" fill="none"/><path d="M4.5 5 L6 11.5 L12 10.5" stroke="#e4572e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>학급 기록 복구</b> · 기록 지점</span></header>
+<main id="m">
+ <div class="ask">
+  <div class="mon" id="mon"></div>
+  <div class="lab">잠긴 기록</div>
+  <p class="q" id="q"></p>
+  <form id="f" autocomplete="off"><input id="a" enterkeyhint="done" autocapitalize="off" spellcheck="false" aria-label="답"><button>확인</button></form>
+  <div class="msg" id="msg" aria-live="polite"></div>
+ </div>
+ <div class="card" id="card"><div class="bar"><span id="cm"></span><span>복구된 조각</span></div><svg class="ic" viewBox="0 0 120 105" id="ic"></svg><div class="ev" id="ev"></div><div class="let" id="let"></div></div>
+ <p class="after" id="aft"></p>
+ <div class="fin"><h2>기록 복구 완료</h2><p>날짜가 오늘로 돌아왔다.</p><p>3월에 정한 목표, 지금 다시 확인할 것.</p></div>
+</main>
+<script>
+const D={"mon": "8월", "q": "3D 도서관에서 일반쓰레기 통에 넣은 것은?", "h": ["5b3775b30deba765d325024bd44f1dfc15206c9fd458119e087bd3d5dd58d458", "b2acf91575338d21afd80e513c7465241f1438ffc5783077b43eead0630b02c5", "611bf576dda3e00b8299b027b2522d1b13103e60875795aed2b0faf2a1a25319"], "x": {"5b3775b30deba765d325024bd44f1dfc15206c9fd458119e087bd3d5dd58d458": "cQbXh45Llmipd2QvgF0GgAj4pwFEcIltU4LuBC76QEMoTdHTllGUdjGim7Y1vNBeiui+fUQ80movgjCk6vpMFGNAxpmRLZR9c5va4n2hhGXArrZ9RCqZC1GAcemLhE5SOniQ0d8FxCUoosWeN+fcYJrpuBI6PoskB9Js+tP1GwpuUNrM8FOFZHGb2uJzrYFulYapTwlyzgtRgHDlxLcHBidI25/JEtc6fpvasHqxg2b0+KtSEm7EPBaNb/jYvQYMY0qPrY4D2T8to6TgOvrRcsmu4wECIfd1PpQxsYXtTDI+FpLAmFGAemP2zOJE89Uime6rFl48mGIvgiPiwqoDCG8Z7tOPQNR4cPTLnjfknnbateBES2vCMwfIPs2U60JRVgaSl8Ud2ncf5Zate6GxIIip/1MJd856H8lt9NW5HF5WBsCe2R/SFmHni7Znq4ZnhbbiTwN2xD4dnV+zxLcZDW54kN6STcQvILPYuiiYzzGQhqkBHyH3dUWQX7OWrwUHfkyPrY5FghZh55CnfKOFdpWGqRNUQIl3Adg+zZTsMEEqV8aDwxrTdx/l2/N39t4xm4apARVo2TgYxS7m37wYCzd4kMKCQ+poY6GRrnn5sSDGteVEOj6LJAfSbPrT9QAKZEHRkNxM6mgxqI2scZjPItuu+U4NeYY7Gs5m+9mxAl5WBsCe2R/SFmHoxuBo", "b2acf91575338d21afd80e513c7465241f1438ffc5783077b43eead0630b02c5": "aYZ0P4WqbgBAHddxpPROZxxE9fugSA4r32aTpTTBxQQwzXJrnbBsHtjIKOgRFZi5nlTsh6AEVSyjZk0F8MHJU3vAZSGazGwVmvFpvFkIzILUEuSHoBIeTd1kDEiRv8sVIvgzadTkPE3ByHbAE06Uh45V6ujeBgxiizYRW8nOnk120Hl0+7J9DJjxabxXBMmJgTr7te1KSU3dZA1E3oyCQT/IeCfC8y9Sl/Fp7l4Yy4HgRPmo9lZDepppElnChoNLe8osFYXiIVfEyRe+HlOZld0SsfvmGXAzsnBMEJ/WyXUmljF4k7B4Eoqcf7xgWp3FjVL57LoEHySjZl5D2JGGT3eZTWuEoSwQmZ54wBNN1pHOCbK+r1NFdYssQ2yO0McWToYxL878Ih/2jyXzXwj5x5wVrantT0k8ky0QVc+CmRlOhmMm0v4qfoiNOOhDAs6AkQqwtedOQ3iReSIS3oycSnb4M2aZrDxHydlr5Awxh9aEOvv7+xlwM8l0IhKMlIBAZswsFYWken6IjSP5WArNkYE6++mweA4xjTxDbI7XtQYy12U7yPsrH/aPaK1TX5bWjzr7+/FQXn6UIVNHxYedTC/4M3qJohIAissi8F1Q+cfSCbe+3gYMYos2EVvJzoVNfMFyKNetEgDYwj7yVTGHxc8Sq7TpQQF9liobWsOKhxlOhmMm0v4qfoiCdb5M", "611bf576dda3e00b8299b027b2522d1b13103e60875795aed2b0faf2a1a25319": "aMw0m8Z/jnOFPi3EPvVWMlwkUTEHJNy+XVWFjBXpbaIxhzLP3mWMbR3r0l2LFIDs3jRITQdoh7khVVss0elh9XqKJYXZGYxmX9KTCcMJ1NeUckBNB37M2F9XGmGwl2OzI7JzzZcx3D4E64x1iU+M0s41TiJ5at73CQUHcujmNut3mjnQuGedf13SkwnNBdHcwVpff0omm9hfVxtt/6Qq5z6COIOBJs8hUtKTW8QZ09SgJF1iUTqR7xhaBHDjrivteoBsscY3wSQB6u0LhFKBwJ1yFTFBdaKmMENaOb7+YdMn3HHc0GWYYU+/hQn6W4WQzTJdJh1ozbEhVUhq+bku6XbTDc/HdMxjXL2CdYlMzsSOaRZ0CD+X4AkfVUWv+G+wT8xxi40pwmwzrN9GxQnhktx1CWNKI5upER4GfO6qMb9PzCOCkSvKDU2uwl3ZA9bV0WoUf0Aike0TSjQ7/6Q07Heyc8Laedw0DPqRUZYwn4PEWl8xXHWipktHNDutvCjmZ4ZsscZxmg1NrtlMwgvVxMFaXyMXFNykDw9VRa//HaAznSWfiy7LbDOskhjJXo6Dz1pfMVY8jOsWEkVu5K816i6yc97Kd/JzT+jYRcdR4ZKSaRN0eWre9wkFB3Lo5i3rfYsyjJR48nMd4cRHzzCfkI9yD35OLdPoFBkNc+KiL79PzCOCkSvKDU2hjwvW"}},SALT='cdlib-',$=i=>document.getElementById(i);
+const norm=s=>s.toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎ]/g,'');
+const sha=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+const day=new Date().toISOString().slice(0,10);
+$('mon').textContent=D.mon;$('q').textContent=D.q;
+async function open_(ans,h){
+ if(D.fin){$('m').classList.add('donef');return}
+ const b=Uint8Array.from(atob(D.x[h]),c=>c.charCodeAt(0)),k=await sha(SALT+norm(ans+'#k'));
+ const o=JSON.parse(new TextDecoder().decode(b.map((x,i)=>x^k[i%32])));
+ $('cm').textContent=D.mon;$('ic').innerHTML=o.ic;$('ev').textContent=o.ev;$('let').textContent=o.l;
+ $('aft').innerHTML='복구 노트의 <b>'+D.mon+'</b> 칸에 글자를 적어라.';
+ $('m').classList.add('done');
+}
+let wrong=0,busy=false;
+$('f').onsubmit=async e=>{e.preventDefault();if(busy)return;const v=$('a').value;if(!norm(v))return;
+ const h=hex(await sha(SALT+norm(v)));
+ if(D.h.includes(h)){$('a').blur();open_(v,h);return}
+ wrong++;$('msg').textContent='기록이 열리지 않는다.';const f=$('f');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');
+ if(wrong>=3){busy=true;let t=5;const tick=()=>{if(t<=0){busy=false;$('msg').textContent='';return}$('msg').textContent=t+'초 뒤 다시 입력';t--;setTimeout(tick,1000)};tick()}
+};
+</script>
+</body>
+</html>
