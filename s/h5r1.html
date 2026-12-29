@@ -404,10 +404,25 @@ if(window.KIOSK){const K=window.KIOSK;document.body.classList.add('kiosk');docum
   const listen=()=>{if(!an)return;an.getByteTimeDomainData(buf);let s=0;for(const v of buf){const d=(v-128)/128;s+=d*d}const rms=Math.sqrt(s/buf.length);
    if(qRun&&rms>0.09){loud++;if(loud>6){loud=0;$('qShh').click()}}else loud=Math.max(0,loud-1);raf=requestAnimationFrame(listen)};
   $('qStart').addEventListener('click',async()=>{if(st)return;try{st=await navigator.mediaDevices.getUserMedia({audio:true});const c=new(window.AudioContext||window.webkitAudioContext)();an=c.createAnalyser();an.fftSize=1024;buf=new Uint8Array(an.fftSize);c.createMediaStreamSource(st).connect(an);listen()}catch(e){say('qMsg','마이크를 못 써서 모둠끼리 지켜요. 소리 나면 "쉿!" 버튼','')}});}
+
+ function finTerm(){const st=document.createElement('style');st.textContent=`#fT{position:fixed;inset:0;z-index:60;background:#07110e;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .5s}#fT.on{opacity:1}
+#fT .term{width:min(640px,92vw);text-align:left;font:clamp(15px,2.3vw,19px)/1.75 ui-monospace,Menlo,Consolas,"Noto Sans KR",monospace;color:#9fe0a8}#fT .term div{opacity:0;transition:opacity .2s}
+#fT .bar{height:16px;border:2px solid #9fe0a8;border-radius:4px;margin:16px 0 6px;overflow:hidden}#fT .bar i{display:block;height:100%;width:0;background:#9fe0a8}#fT .pct{font-weight:700;text-align:right}
+#fT .big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#07110e;opacity:0;pointer-events:none;text-align:center;padding:24px}#fT .big.on{opacity:1;transition:opacity .6s}
+#fT .stamp{font-family:"Black Han Sans",sans-serif;font-size:clamp(56px,11vw,110px);color:#86d494;border:8px solid #86d494;padding:6px 28px;border-radius:14px;transform:rotate(-6deg) scale(2.4);opacity:0}
+#fT .big.on .stamp{animation:fTs .45s .3s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes fTs{to{transform:rotate(-6deg) scale(1);opacity:1}}
+#fT .date{font:700 clamp(28px,5vw,44px) ui-monospace,Menlo,Consolas,monospace;margin-top:30px;color:#f3ead7;opacity:0}#fT .big.on .date{animation:fTf .6s .9s forwards}#fT .date s{color:#e0483e;text-decoration-thickness:4px;margin-right:16px}
+#fT .les{font-size:clamp(18px,3vw,24px);color:#f3ead7;margin-top:22px;opacity:0;word-break:keep-all}#fT .big.on .les{animation:fTf 1s 1.6s forwards}@keyframes fTf{to{opacity:1}}`;document.head.append(st);
+  const L=['> 복구 코드 확인 … 일치','> 3월 새 학기 첫날 ......... 복구','> 4월 중간고사 ............. 복구','> 5월 체육대회 ............. 복구','> 6월 학력평가 ............. 복구','> 7월 방학식 ............... 복구','> 8월 개학날 ............... 복구','> 9월 진로 시간 ............ 복구','> 10월 축제 ................ 복구','> 11월 선배 응원 ........... 복구','> 시스템 날짜 되돌리는 중 …'];
+  const n=new Date(),td=n.getFullYear()+'.'+String(n.getMonth()+1).padStart(2,'0')+'.'+String(n.getDate()).padStart(2,'0');
+  const o=document.createElement('div');o.id='fT';o.innerHTML='<div class="term">'+L.map(x=>'<div>'+x+'</div>').join('')+'<div class="bar"><i></i></div><div class="pct">0%</div></div><div class="big"><div class="stamp">복구 완료</div><div class="date"><s>2026.03.03</s>'+td+'</div><p class="les">3월에 정한 목표, 지금 다시 확인할 것.</p></div>';
+  document.body.append(o);requestAnimationFrame(()=>o.classList.add('on'));
+  const rows=[...o.querySelectorAll('.term>div')].slice(0,L.length);rows.forEach((d,i)=>setTimeout(()=>{d.style.opacity=1;tick()},600+250*i));
+  let p=0;setTimeout(()=>{const t=setInterval(()=>{p=Math.min(100,p+2);o.querySelector('.bar i').style.width=p+'%';o.querySelector('.pct').textContent=p+'%';if(p>=100){clearInterval(t);setTimeout(()=>{o.querySelector('.big').classList.add('on');setTimeout(()=>{clunk();chime()},300)},500)}},55)},600)}
  let step=0,done=false;
  const show=i=>{const id=K.steps[i];document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));say_.innerHTML=(K.steps.length>1?'<b>'+(i+1)+' / '+K.steps.length+'</b>':'')+K.say[i];if(INIT[id])INIT[id]();window.scrollTo(0,0)};
  window.__KH=()=>{if(done)return;if(step<K.steps.length-1){step++;setTimeout(()=>show(step),K.steps[step-1]==='scan'?2600:1400);return}
-  done=true;if(K.fin){say_.style.display='none';return}
+  done=true;if(K.fin){say_.style.display='none';finTerm();return}
   setTimeout(()=>{const c=document.createElement('div');c.id='kCard';c.innerHTML='<div class="pc"><div class="bar"><span>'+K.mon+'</span><span>복구된 조각</span></div><svg class="ic" viewBox="0 0 120 105">'+K.ic+'</svg><div class="ev">'+K.ev+'</div><div class="let">'+K.l+'</div></div><p>복구 노트의 <b>'+K.mon+'</b> 칸에 글자를 적어라.</p>';document.body.append(c);requestAnimationFrame(()=>c.classList.add('on'))},1500)};
  if(K.fin){const n=$('finAsk').querySelector('.note');if(n)n.textContent='조각 글자를 이은 복구 코드'}
  show(0);
