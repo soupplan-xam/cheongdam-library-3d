@@ -74,7 +74,13 @@ main{max-width:1040px;margin:0 auto;padding:16px}
 .lamp.on{background:#fff6c9;box-shadow:0 0 80px 30px #ffe48a}
 .codein{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .codein input{font:28px "Black Han Sans",sans-serif;width:200px;text-align:center;letter-spacing:.15em;padding:8px;border-radius:12px;border:2px solid var(--line);background:#0a1714;color:var(--ink)}
-table.mt{border-collapse:collapse;font-size:18px}
+table.mt{border-collapse:collapse;font-size:20px;margin:6px auto}
+.sym{display:inline-flex;gap:7px;align-items:center;vertical-align:middle}
+.sym i{flex:none;display:inline-block;height:14px;border-radius:7px;background:#f3ead7}
+.sym i.s{width:14px}.sym i.l{width:44px}
+.mleg{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:16px;color:var(--mut);margin:10px 0 2px}
+.mlive{display:grid;grid-template-columns:1fr;gap:8px;width:min(340px,94vw);margin:12px auto 4px}.mlive:empty{display:none}.mlive .dg b{white-space:nowrap;flex:none;font-size:14px;color:var(--mut);font-weight:400;margin-right:8px}.mlive .sym{gap:5px}.mlive .sym i{height:12px}.mlive .sym i.s{width:12px}.mlive .sym i.l{width:30px}
+.mlive .dg{border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px;display:flex;align-items:center}
 .mt td{padding:4px 12px;border-bottom:1px solid var(--line)}
 .clock{font:clamp(80px,22vw,200px)/1 "Black Han Sans",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .clock.warn{color:var(--red);animation:pulse 1s infinite}
@@ -311,10 +317,11 @@ $('noise').textContent=Array.from({length:900},()=>'도서관책서가분류번�
 
 /* 6 morse */
 const MC={1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.',0:'-----'};
-$('morseTbl').innerHTML=Object.keys(MC).sort().map(k=>`<tr><td>${k}</td><td>${MC[k].replace(/\./g,'●').replace(/-/g,'▬')}</td></tr>`).join('');
+const symH=c=>'<span class=\"sym\">'+[...c].map(x=>x==='.'?'<i class=\"s\"></i>':'<i class=\"l\"></i>').join('')+'</span>';$('morseTbl').innerHTML=Object.keys(MC).sort().map(k=>`<tr><td>${k}</td><td>${symH(MC[k])}</td></tr>`).join('');
+{const lg=document.createElement('div');lg.className='mleg';lg.innerHTML='<span><span class="sym"><i class="s"></i></span> 짧게 깜빡</span><span><span class="sym"><i class="l"></i></span> 길게 깜빡</span><span>숫자 하나 = 깜빡임 5번</span>';$('morseTbl').before(lg);const lv=document.createElement('div');lv.className='mlive';lv.id='mlive';$('lamp').after(lv)}
 let playing=false;
-$('morsePlay').addEventListener('click',async()=>{if(playing)return;playing=true;const u=260,L=$('lamp'),w=ms=>new Promise(r=>setTimeout(r,ms));
- for(const ch of String(S.morse).replace(/\D/g,'')){for(const s of MC[ch]){const d=s==='.'?u:u*3;L.classList.add('on');tone(700,d/1000,'sine',.15);await w(d);L.classList.remove('on');await w(u)}await w(u*5)}playing=false});
+$('morsePlay').addEventListener('click',async()=>{if(playing)return;playing=true;const u=300,L=$('lamp'),w=ms=>new Promise(r=>setTimeout(r,ms));
+ const lv=$('mlive');lv.innerHTML='';for(const ch of String(S.morse).replace(/\D/g,'')){const dg=document.createElement('div');dg.className='dg';const nb=document.createElement('b');nb.textContent=(lv.children.length+1)+'번째';dg.append(nb);const sp=document.createElement('span');sp.className='sym';dg.append(sp);lv.append(dg);for(const s of MC[ch]){const d=s==='.'?u:u*3;L.classList.add('on');const it=document.createElement('i');it.className=s==='.'?'s':'l';sp.append(it);tone(700,d/1000,'sine',.15);await w(d);L.classList.remove('on');await w(u)}await w(u*5)}playing=false});
 $('morseTblBtn').addEventListener('click',()=>{$('morseTbl').hidden=!$('morseTbl').hidden});
 $('morseGo').addEventListener('click',()=>{if(norm($('morseIn').value)===norm(S.morse)){success();say('morseMsg',S.okMorse,'ok')}else{fail($('morseIn'));say('morseMsg','해독 실패','bad')}});
 
