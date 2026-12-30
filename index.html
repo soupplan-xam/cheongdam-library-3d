@@ -777,9 +777,11 @@ window.MP_CTX={T,scene,P,cam,M,TICKS,collide,obstacles};
  // ---- 수사노트: 읽은 복구 로그 · 쪽지 · NPC에게 들은 말을 모아 본다 (이 기기, 오늘 하루) ----
  const isLog=e=>/^\[복구 로그/.test(e.title||'');const logNo=e=>{const m=/로그 (\d+)/.exec(e.title||'');return m?+m[1]:99};
  const LOGS=ELEMS.filter(e=>e.type==='note'&&isLog(e)).sort((a,b)=>logNo(a)-logNo(b)),LOGN=LOGS.length;
- const NBK='lib3d_nb_'+(()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')})();
- let NB={logs:{},notes:{},talk:[]};try{Object.assign(NB,JSON.parse(localStorage.getItem(NBK)||'{}'))}catch(_){}
- const logs=NB.logs;const saveNB=()=>{try{localStorage.setItem(NBK,JSON.stringify(NB))}catch(_){}};X0.NB=NB;
+ const NBK='lib3d_nb2',NBDAYS=14*864e5;
+ const whoNow=()=>{try{const m=JSON.parse(localStorage.getItem('lib3d_me')||'{}');return m.y&&m.c&&m.no?m.y+'-'+m.c+'-'+m.no:''}catch(_){return ''}};
+ try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('lib3d_nb_'))localStorage.removeItem(k)}}catch(_){}
+ let NB={who:'',t:Date.now(),logs:{},notes:{},talk:[]};try{const o=JSON.parse(localStorage.getItem(NBK)||'{}');if(o.who&&o.who===whoNow()&&Date.now()-(o.t||0)<NBDAYS)Object.assign(NB,o);else NB.who=whoNow()}catch(_){}
+ const logs=NB.logs;const saveNB=()=>{NB.t=Date.now();try{localStorage.setItem(NBK,JSON.stringify(NB))}catch(_){}};X0.NB=NB;
  const nbs=document.createElement('style');nbs.textContent="#logc{display:none;position:fixed;left:10px;top:52px;z-index:6;background:rgba(20,33,61,.86);color:#fff;font:700 14px 'Noto Sans KR',sans-serif;padding:8px 13px;border-radius:16px;border:0;cursor:pointer}#logc b{color:#ffd166;margin-right:6px}#logc.pop{animation:lcp .6s}@keyframes lcp{40%{transform:scale(1.15);background:#b5651d}}"+
   "#nb{position:fixed;inset:0;z-index:12;background:rgba(10,16,30,.72);display:flex;align-items:center;justify-content:center;padding:14px}#nb.hide{display:none}#nbk{width:min(94vw,440px);height:min(86vh,680px);background:#7a4a2a;border-radius:14px;padding:10px;box-shadow:0 16px 40px rgba(0,0,0,.5);display:flex;flex-direction:column}"+
   "#nbh{display:flex;align-items:center;color:#f6e7c8;font:900 18px 'Noto Sans KR',sans-serif;padding:2px 6px 8px}#nbh span{flex:1}#nbh button{border:0;background:#f6e7c8;color:#5a341b;font:800 14px 'Noto Sans KR',sans-serif;border-radius:10px;padding:7px 12px}"+
@@ -790,6 +792,7 @@ window.MP_CTX={T,scene,P,cam,M,TICKS,collide,obstacles};
  const lc=document.createElement('button');lc.id='logc';lc.type='button';document.body.appendChild(lc);
  $('start').addEventListener('click',()=>setTimeout(()=>{if($('intro').classList.contains('hide'))lc.style.display='block'},60));if($('intro').classList.contains('hide'))lc.style.display='block';
  const drawLC=()=>{lc.innerHTML='<b>수사노트</b>복구 로그 '+LOGS.filter(e=>logs[e.id]).length+' / '+LOGN};drawLC();
+ $('start').addEventListener('click',()=>setTimeout(()=>{const w=whoNow();if(w&&w!==NB.who){for(const k in logs)delete logs[k];for(const k in NB.notes)delete NB.notes[k];NB.talk.length=0;NB.who=w;saveNB();drawLC()}else if(w&&!NB.who){NB.who=w;saveNB()}},150));
  const pop=()=>{lc.classList.remove('pop');void lc.offsetWidth;lc.classList.add('pop')};
  const logSeen=r=>{const e=r.e;if(e.type!=='note')return;if(isLog(e)){if(!logs[e.id]){logs[e.id]=1;saveNB();drawLC();pop()}}else if(!NB.notes[e.id]){NB.notes[e.id]=1;saveNB();pop()}};
  X0.heard=(who,text)=>{if(!NB.talk.some(t=>t.w===who&&t.x===text)){NB.talk.push({w:who,x:text});saveNB();pop()}};

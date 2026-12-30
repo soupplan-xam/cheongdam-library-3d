@@ -116,6 +116,7 @@ body.kiosk #back,body.kiosk #gear,body.kiosk #toFinal,body.kiosk #toDial,body.ki
 body.kiosk header h1{font-size:19px}
 #kSay{max-width:640px;margin:6px auto 4px;background:#17322b;border:1px solid #2c4d43;border-radius:14px;padding:14px 18px;font-size:19px;line-height:1.55;word-break:keep-all;text-align:center}
 #kSay b{display:block;color:#d9a441;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:15px;letter-spacing:.12em;margin-bottom:4px}
+#kLet{max-width:640px;margin:10px auto 0;text-align:center}#kLet .h{font-size:14px;color:#b8b09c;margin-bottom:6px}#kLet .r{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}#kLet .r div{background:#17322b;border:1px solid #2c4d43;border-radius:10px;padding:6px 0}#kLet b{display:block;font-size:26px;font-weight:900;color:#f3ead7}#kLet span{font-size:11px;color:#b8b09c}
 #kLight{display:flex;gap:10px;justify-content:center;margin-top:14px}
 #kLight input{width:120px;font:700 26px "Noto Sans KR",sans-serif;text-align:center;border-radius:12px;border:2px solid #2c4d43;background:#0a1714;color:#f3ead7;padding:8px}
 #kCard{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50}
@@ -426,13 +427,19 @@ if(window.KIOSK){const K=window.KIOSK;document.body.classList.add('kiosk');docum
   document.body.append(o);requestAnimationFrame(()=>o.classList.add('on'));
   const rows=[...o.querySelectorAll('.term>div')].slice(0,L.length);rows.forEach((d,i)=>setTimeout(()=>{d.style.opacity=1;tick()},600+250*i));
   let p=0;setTimeout(()=>{const t=setInterval(()=>{p=Math.min(100,p+2);o.querySelector('.bar i').style.width=p+'%';o.querySelector('.pct').textContent=p+'%';if(p>=100){clearInterval(t);setTimeout(()=>{o.querySelector('.big').classList.add('on');setTimeout(()=>{clunk();chime()},300)},500)}},55)},600)}
+ const LK='rec-letters',LT=40*60e3,MONS=['3월','4월','5월','6월','7월','8월','9월','10월','11월'];
+ const getL=()=>{try{const o=JSON.parse(localStorage.getItem(LK)||'null');if(o&&Date.now()-o.t0<LT)return o;localStorage.removeItem(LK)}catch(_){}return null};
+ const saveL=()=>{try{const o=getL()||{t0:Date.now(),L:{}};o.L[K.mon]=K.l;localStorage.setItem(LK,JSON.stringify(o))}catch(_){}};
  let step=0,done=false;
  const show=i=>{const id=K.steps[i];document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));say_.innerHTML=(K.steps.length>1?'<b>'+(i+1)+' / '+K.steps.length+'</b>':'')+K.say[i];if(INIT[id])INIT[id]();window.scrollTo(0,0)};
  window.__KH=()=>{if(done)return;if(step<K.steps.length-1){step++;setTimeout(()=>show(step),K.steps[step-1]==='scan'?2600:1400);return}
-  done=true;if(K.fin){say_.style.display='none';finTerm();return}
-  setTimeout(()=>{const c=document.createElement('div');c.id='kCard';c.innerHTML='<div class="pc"><div class="bar"><span>'+K.mon+'</span><span>복구된 조각</span></div><svg class="ic" viewBox="0 0 120 105">'+K.ic+'</svg><div class="ev">'+K.ev+'</div><div class="let">'+K.l+'</div></div><p><b>'+K.mon+'</b> 조각 글자를 모둠이 기억해 둬라. 9개를 다 모으면 대출대 위 마지막 문으로.</p>';document.body.append(c);requestAnimationFrame(()=>c.classList.add('on'))},1500)};
+  done=true;if(K.fin){say_.style.display='none';try{localStorage.removeItem(LK)}catch(_){}finTerm();return}
+  saveL();setTimeout(showCard,1500)};
+ function showCard(){const n=Object.keys((getL()||{L:{}}).L).length;const c=document.createElement('div');c.id='kCard';c.innerHTML='<div class="pc"><div class="bar"><span>'+K.mon+'</span><span>복구된 조각</span></div><svg class="ic" viewBox="0 0 120 105">'+K.ic+'</svg><div class="ev">'+K.ev+'</div><div class="let">'+K.l+'</div></div><p><b>'+K.mon+'</b> 조각 글자를 모둠이 기억해 둬라. 이 태블릿에 모은 조각 <b>'+n+' / 9</b><br>9개를 다 모으면 대출대 위 마지막 문으로.</p>';document.body.append(c);requestAnimationFrame(()=>c.classList.add('on'))}
  if(K.fin){const n=$('finAsk').querySelector('.note');if(n)n.textContent='조각 글자를 이은 복구 코드'}
- show(0);
+ if(!K.fin){const o=getL();if(o&&o.L[K.mon]){done=true;document.querySelectorAll('.scr').forEach(x=>x.classList.remove('on'));say_.innerHTML='이미 복구한 기록이다.';showCard()}}
+ if(!done)show(0);
+ if(K.fin){const o=getL()||{L:{}};const g=document.createElement('div');g.id='kLet';g.innerHTML='<div class="h">이 태블릿에 모은 조각</div><div class="r">'+MONS.map(m=>'<div><b>'+(o.L[m]||'?')+'</b><span>'+m+'</span></div>').join('')+'</div>';say_.after(g)}
 }else route();
 
 }
