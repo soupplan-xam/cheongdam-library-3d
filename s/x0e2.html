@@ -430,7 +430,7 @@ if(window.KIOSK){const K=window.KIOSK;document.body.classList.add('kiosk');docum
  const show=i=>{const id=K.steps[i];document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));say_.innerHTML=(K.steps.length>1?'<b>'+(i+1)+' / '+K.steps.length+'</b>':'')+K.say[i];if(INIT[id])INIT[id]();window.scrollTo(0,0)};
  window.__KH=()=>{if(done)return;if(step<K.steps.length-1){step++;setTimeout(()=>show(step),K.steps[step-1]==='scan'?2600:1400);return}
   done=true;if(K.fin){say_.style.display='none';finTerm();return}
-  setTimeout(()=>{const c=document.createElement('div');c.id='kCard';c.innerHTML='<div class="pc"><div class="bar"><span>'+K.mon+'</span><span>복구된 조각</span></div><svg class="ic" viewBox="0 0 120 105">'+K.ic+'</svg><div class="ev">'+K.ev+'</div><div class="let">'+K.l+'</div></div><p>복구 노트의 <b>'+K.mon+'</b> 칸에 글자를 적어라.</p>';document.body.append(c);requestAnimationFrame(()=>c.classList.add('on'))},1500)};
+  setTimeout(()=>{const c=document.createElement('div');c.id='kCard';c.innerHTML='<div class="pc"><div class="bar"><span>'+K.mon+'</span><span>복구된 조각</span></div><svg class="ic" viewBox="0 0 120 105">'+K.ic+'</svg><div class="ev">'+K.ev+'</div><div class="let">'+K.l+'</div></div><p><b>'+K.mon+'</b> 조각 글자를 모둠이 기억해 둬라. 9개를 다 모으면 대출대 위 마지막 문으로.</p>';document.body.append(c);requestAnimationFrame(()=>c.classList.add('on'))},1500)};
  if(K.fin){const n=$('finAsk').querySelector('.note');if(n)n.textContent='조각 글자를 이은 복구 코드'}
  show(0);
 }else route();
